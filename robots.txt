@@ -1,4 +1,6 @@
 # robots.txt per veronicatresoldi.it
+# Tutti i motori di ricerca e gli assistenti AI (Google, Bing, ChatGPT, Claude,
+# Perplexity, ecc.) possono leggere il sito.
 User-agent: *
 Allow: /
 

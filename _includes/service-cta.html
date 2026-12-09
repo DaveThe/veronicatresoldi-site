@@ -1,0 +1,11 @@
+{%- comment -%} Box finale delle pagine servizi: include.title, include.text {%- endcomment -%}
+          <div class="service-cta-box">
+            <h2>{{ include.title }}</h2>
+            <p>{{ include.text }}</p>
+            <div class="cta-group">
+              <a href="{{ site.doctolib_url | escape }}" class="btn btn-primary" target="_blank" rel="noopener"
+                data-goatcounter-click="doctolib-{{ page.nav }}" data-goatcounter-title="Doctolib ({{ page.nav }})">Prenota
+                online su Doctolib</a>
+              <a href="/contatti-e-prenotazioni" class="btn btn-outline-light">Scrivimi un messaggio</a>
+            </div>
+          </div>

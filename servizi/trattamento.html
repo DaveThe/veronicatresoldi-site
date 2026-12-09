@@ -1,9 +1,20 @@
 ---
 nav: "trattamento"
-title: "Trattamento Neuropsicomotorio Bambini | ADHD, Autismo | Muggiò (MB)"
-description: "Trattamento neuropsicomotorio per bambini a Muggiò, vicino a Monza. Percorsi per ritardi psicomotori, ADHD, autismo e difficoltà di coordinazione, attraverso il gioco."
+title: "Trattamento Neuropsicomotorio Bambini a Muggiò (MB): costi"
+description: "Trattamento neuropsicomotorio per bambini a Muggiò, vicino a Monza: sedute da 45 minuti a 50 €. Percorsi per ritardi psicomotori, ADHD, autismo, coordinazione."
 preload_image: "/images/trattamento-hero.svg"
-updated: 2026-10-22
+updated: 2026-12-09
+faqs:
+  - q: "Quanto dura un percorso?"
+    a: "Non ha una durata fissa: dipende dagli obiettivi condivisi e dai tempi del bambino, monitorati attraverso verifiche periodiche."
+  - q: "Come capisco se sta funzionando?"
+    a: "Osservando i piccoli progressi nella vita quotidiana, a casa e a scuola, e confrontandoci nei colloqui periodici."
+  - q: "Lavori con bambini con autismo o ADHD?"
+    a: "Sì. Ho una formazione specifica in questo ambito e lavoro su obiettivi mirati (regolazione emotiva e sensoriale, funzioni esecutive, comunicazione e relazione), in rete con gli altri specialisti."
+  - q: "Collabori con la scuola?"
+    a: "Sì. Con il consenso dei genitori mi confronto con insegnanti ed educatori per condividere strategie coerenti anche nel contesto scolastico."
+  - q: "Quanto costa una seduta di neuropsicomotricità?"
+    a: "Una seduta di 45 minuti costa 50 €. Si può pagare a singola seduta oppure concordare pacchetti mensili. La fattura è detraibile come spesa sanitaria."
 ---
 <!DOCTYPE html>
 <html lang="it">
@@ -19,6 +30,13 @@ updated: 2026-10-22
     "url": "{{ site.url }}/servizi/trattamento",
     "serviceType": "Terapia neuropsicomotoria",
     "provider": { "@id": "{{ site.url }}/#studio" },
+    "offers": {
+      "@type": "Offer",
+      "price": "50.00",
+      "priceCurrency": "EUR",
+      "description": "Prezzo a seduta di 45 minuti. Pagamento a singola seduta o pacchetti mensili da concordare.",
+      "url": "{{ site.url }}/servizi/trattamento"
+    },
     "areaServed": { "@type": "AdministrativeArea", "name": "Provincia di Monza e della Brianza" },
     "audience": { "@type": "PeopleAudience", "audienceType": "Bambini con difficoltà o disturbi dello sviluppo" }
   }
@@ -43,10 +61,12 @@ updated: 2026-10-22
     <!-- Page Hero -->
     <section class="page-hero" style="background-image: url('/images/trattamento-hero.svg');"
       aria-labelledby="page-title">
-      <div class="page-hero-content reveal">
+      <div class="page-hero-content">
         <h1 id="page-title" class="page-hero-title">Trattamento neuropsicomotorio</h1>
       </div>
     </section>
+
+{% include breadcrumb.html parent="Servizi" parent_url="/servizi/" current="Trattamento neuropsicomotorio" %}
 
     <!-- Content -->
     <section class="section reveal">
@@ -100,13 +120,56 @@ updated: 2026-10-22
             </div>
           </div>
 
-          <!-- CTA Box -->
-          <div class="service-cta-box">
-            <h2>Iniziamo un percorso insieme</h2>
-            <p>Ogni seduta è un'opportunità per il bambino di scoprire le proprie capacità in un ambiente
-              sereno e stimolante.</p>
-            <a href="/contatti-e-prenotazioni" class="btn btn-primary">Richiedi un appuntamento</a>
-          </div>
+          <h2 class="service-h2">Come lavoriamo insieme</h2>
+
+          <ol class="service-steps">
+            <li>
+              <h3>Sedute settimanali</h3>
+              <p>Ogni seduta dura 45 minuti. In genere ci vediamo una volta a settimana; in base alle necessità cliniche si può valutare una frequenza bisettimanale.</p>
+            </li>
+            <li>
+              <h3>Obiettivi mirati</h3>
+              <p>Il percorso segue gli obiettivi definiti insieme a voi genitori, nel rispetto dei tempi del bambino.</p>
+            </li>
+            <li>
+              <h3>Verifiche periodiche</h3>
+              <p>Indicativamente ogni 3-4 mesi facciamo un colloquio di aggiornamento e rivalutazione: più ravvicinato nei momenti di passaggio, ogni 6 mesi nelle fasi più stabili, e sempre attivabile su vostra richiesta.</p>
+            </li>
+            <li>
+              <h3>Confronto con scuola e specialisti</h3>
+              <p>Con il vostro consenso mi confronto con insegnanti, educatori e altri specialisti, per condividere strategie coerenti.</p>
+            </li>
+          </ol>
+
+          <h2 class="service-h2">Durata e costi</h2>
+
+          <dl class="service-facts">
+            <div>
+              <dt>Durata della seduta</dt>
+              <dd>45 minuti.</dd>
+            </div>
+            <div>
+              <dt>Frequenza</dt>
+              <dd>In genere una volta a settimana.</dd>
+            </div>
+            <div>
+              <dt>Costo</dt>
+              <dd><strong>50 € a seduta</strong>. Pagamento a singola seduta, oppure pacchetti mensili da concordare.</dd>
+            </div>
+            <div>
+              <dt>Dove</dt>
+              <dd>Solo in studio a Muggiò (MB), Via Mazzini 5. Non effettuo interventi a domicilio.</dd>
+            </div>
+          </dl>
+          <p class="service-facts-note">La fattura è una spesa sanitaria detraibile.</p>
+
+          <h2 class="service-h2">Un lavoro di rete</h2>
+          <p class="service-text">Lavoro in rete e in collaborazione costante con pediatri, neuropsichiatri infantili, logopedisti, psicologi e scuole del territorio, perché il bambino trovi le stesse attenzioni in tutti i contesti che vive.</p>
+
+          <h2 class="service-h2">Domande frequenti sul trattamento</h2>
+{% include faq.html %}
+
+{% include service-cta.html title="Iniziamo un percorso insieme" text="Ogni seduta è un'opportunità per il bambino di scoprire le proprie capacità in un ambiente sereno e stimolante." %}
         </div>
       </div>
     </section>

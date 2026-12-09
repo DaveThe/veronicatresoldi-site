@@ -1,7 +1,7 @@
 # Proposta: pagine servizi più complete
 
-> Stato: **da approvare**. Nessun testo delle pagine è stato modificato.
-> Le parti tra [parentesi quadre] sono informazioni che deve fornire Veronica.
+> Stato: **fatto (dicembre 2026)**. Le pagine sono state ampliate con le risposte di Veronica.
+> Questo file resta come archivio della proposta originale.
 
 ## Perché
 

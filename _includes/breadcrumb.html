@@ -1,0 +1,12 @@
+{%- comment -%} Percorso di navigazione visibile: include.parent / include.parent_url (facoltativi), include.current {%- endcomment -%}
+    <nav class="breadcrumb" aria-label="Percorso di navigazione">
+      <div class="container">
+        <ol>
+          <li><a href="/">Home</a></li>
+{%- if include.parent %}
+          <li><a href="{{ include.parent_url }}">{{ include.parent }}</a></li>
+{%- endif %}
+          <li aria-current="page">{{ include.current }}</li>
+        </ol>
+      </div>
+    </nav>

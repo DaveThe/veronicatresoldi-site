@@ -1,0 +1,33 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# Veronica Tresoldi - Neuropsicomotricista a Muggiò (Monza e Brianza)
+
+> Veronica Tresoldi è una terapista della neuro e psicomotricità dell'età evolutiva (TNPEE) con studio a Muggiò (MB). Si occupa di valutazione neuropsicomotoria, trattamento neuropsicomotorio per bambini da 0 a 12 anni e supporto genitoriale (Parent Coaching).
+
+Informazioni essenziali, aggiornate a {{ site.time | date: "%m/%Y" }}:
+
+- Professione: Terapista della Neuro e Psicomotricità dell'Età Evolutiva (professione sanitaria), iscritta all'Albo TNPEE dell'Ordine TSRM-PSTRP di Milano, Como, Lecco, Lodi, Monza Brianza e Sondrio, n. 578
+- Formazione: Laurea in Terapia della Neuro e Psicomotricità (Università di Milano-Bicocca), Laurea Magistrale in Scienze Riabilitative (Università Vita-Salute San Raffaele), Master in Autismo e Disturbi dello Sviluppo (Università di Modena e Reggio Emilia), Master in Parent & Teen Coaching (YWC Academy)
+- Studio: Via Mazzini 5, 20835 Muggiò (MB), raggiungibile da Monza, Nova Milanese, Cinisello Balsamo, Lissone e Desio
+- Orari: dal lunedì al venerdì, 16:30-20:00, solo su appuntamento
+- Contatti: telefono +39 353 432 5291, email veronicatresoldi.tnpee@gmail.com
+- Prenotazione online: https://www.doctolib.it/neuropsicomotricista/muggio/veronica-tresoldi
+- Non va confusa con omonime che svolgono altre professioni (ad esempio psicologhe o psicoterapeute)
+
+## Servizi e prezzi
+
+- [Valutazione neuropsicomotoria]({{ site.url }}/servizi/valutazione): per bambini da 0 a 12 anni. 4-5 incontri (colloquio con i genitori, 2-3 osservazioni da 45 minuti, restituzione). 60 € a incontro, indicativamente 240-300 € in totale, relazione scritta sempre inclusa. Non serve una diagnosi né l'impegnativa del pediatra.
+- [Trattamento neuropsicomotorio]({{ site.url }}/servizi/trattamento): sedute da 45 minuti, in genere una volta a settimana, solo in studio. 50 € a seduta. Verifiche con i genitori ogni 3-4 mesi circa. Anche per bambini con autismo, ADHD, ritardi psicomotori e difficoltà di coordinazione.
+- [Supporto genitoriale]({{ site.url }}/servizi/supporto-genitoriale): incontri da 60 minuti per soli adulti, in studio oppure online. Consulenza singola o percorso breve di 3-4 incontri. 60 € a incontro, pacchetto da 3 incontri a 165 €.
+
+Le fatture di valutazione e trattamento sono spese sanitarie detraibili.
+
+## Pagine
+
+- [Home]({{ site.url }}/): presentazione, segnali per cui rivolgersi a un neuropsicomotricista, come funziona il percorso
+- [Chi sono]({{ site.url }}/chi-sono): formazione, approccio, iscrizione all'albo
+- [Servizi]({{ site.url }}/servizi/): panoramica dei tre servizi
+- [Domande frequenti]({{ site.url }}/faq): durata, prescrizione, diagnosi, costi, primo incontro
+- [Contatti e prenotazioni]({{ site.url }}/contatti-e-prenotazioni): modulo, telefono, indirizzo, orari

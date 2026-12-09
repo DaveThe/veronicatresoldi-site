@@ -1,9 +1,20 @@
 ---
 nav: "valutazione"
-title: "Valutazione Neuropsicomotoria Bambini a Muggiò (MB) | Veronica Tresoldi"
-description: "Valutazione neuropsicomotoria per bambini a Muggiò, vicino a Monza. Osservazione strutturata per individuare difficoltà motorie, linguistiche, cognitive e relazionali."
+title: "Valutazione Neuropsicomotoria a Muggiò (MB): come funziona, costi"
+description: "Valutazione neuropsicomotoria per bambini da 0 a 12 anni a Muggiò, vicino a Monza: 4-5 incontri da 60 €, relazione scritta inclusa. Come si svolge."
 preload_image: "/images/valutazione-hero.svg"
-updated: 2026-10-22
+updated: 2026-12-09
+faqs:
+  - q: "Mio figlio capirà che è una \"visita\"?"
+    a: "No: la stanza e le attività sono pensate a misura di bambino. Per lui è uno spazio di gioco e di scoperta."
+  - q: "Posso essere presente durante gli incontri?"
+    a: "Con i bambini molto piccoli (0-3 anni), o se serve rassicurarli all'inizio, sì. Appena il bambino si sente a suo agio si lavora in autonomia nella stanza, mentre il genitore aspetta fuori."
+  - q: "Cosa succede se non emerge nulla di preoccupante?"
+    a: "È comunque un momento prezioso: serve a rassicurare i genitori e a dare consigli pratici per sostenere al meglio quella fase di crescita."
+  - q: "La valutazione sostituisce la visita del neuropsichiatra infantile?"
+    a: "No, è complementare. La valutazione neuropsicomotoria osserva il profilo funzionale e di sviluppo del bambino; l'eventuale diagnosi medica spetta al neuropsichiatra infantile (NPI)."
+  - q: "Quanto costa una valutazione neuropsicomotoria?"
+    a: "Ogni incontro costa 60 €. Una valutazione completa prevede 4-5 incontri, quindi indicativamente 240-300 €, con relazione scritta inclusa. La fattura è detraibile come spesa sanitaria."
 ---
 <!DOCTYPE html>
 <html lang="it">
@@ -19,8 +30,15 @@ updated: 2026-10-22
     "url": "{{ site.url }}/servizi/valutazione",
     "serviceType": "Valutazione neuropsicomotoria",
     "provider": { "@id": "{{ site.url }}/#studio" },
+    "offers": {
+      "@type": "Offer",
+      "price": "60.00",
+      "priceCurrency": "EUR",
+      "description": "Prezzo a incontro. Valutazione completa: 4-5 incontri, indicativamente 240-300 €, relazione scritta inclusa.",
+      "url": "{{ site.url }}/servizi/valutazione"
+    },
     "areaServed": { "@type": "AdministrativeArea", "name": "Provincia di Monza e della Brianza" },
-    "audience": { "@type": "PeopleAudience", "audienceType": "Bambini e famiglie" }
+    "audience": { "@type": "PeopleAudience", "audienceType": "Bambini da 0 a 12 anni e le loro famiglie" }
   }
   </script>
   <script type="application/ld+json">
@@ -43,10 +61,12 @@ updated: 2026-10-22
     <!-- Page Hero -->
     <section class="page-hero" style="background-image: url('/images/valutazione-hero.svg');"
       aria-labelledby="page-title">
-      <div class="page-hero-content reveal">
+      <div class="page-hero-content">
         <h1 id="page-title" class="page-hero-title">Valutazione neuropsicomotoria</h1>
       </div>
     </section>
+
+{% include breadcrumb.html parent="Servizi" parent_url="/servizi/" current="Valutazione neuropsicomotoria" %}
 
     <!-- Content -->
     <section class="section reveal">
@@ -100,13 +120,63 @@ updated: 2026-10-22
             </div>
           </div>
 
-          <!-- CTA Box -->
-          <div class="service-cta-box">
-            <h2>Aiuta tuo figlio a fiorire</h2>
-            <p>Un intervento precoce e mirato è la chiave per supportare lo sviluppo del bambino nelle fasi
-              più delicate della sua crescita.</p>
-            <a href="/contatti-e-prenotazioni" class="btn btn-primary">Richiedi una valutazione</a>
-          </div>
+          <h2 class="service-h2">A chi è rivolta</h2>
+
+          <p class="service-text">La valutazione è pensata per bambini <strong>da 0 a 12 anni</strong>: prima infanzia,
+            scuola dell'infanzia e scuola primaria. Spesso sono i genitori a notare qualcosa; altre volte è il
+            pediatra, l'educatrice del nido o l'insegnante a suggerire un approfondimento. <strong>Non serve una
+              diagnosi</strong> per richiederla.</p>
+
+          <h2 class="service-h2">Come si svolge</h2>
+
+          <ol class="service-steps">
+            <li>
+              <h3>Primo contatto telefonico</h3>
+              <p>Una breve telefonata conoscitiva di 10-15 minuti per inquadrare la richiesta e fissare il primo appuntamento.</p>
+            </li>
+            <li>
+              <h3>Colloquio con i genitori</h3>
+              <p>Un incontro di 45-60 minuti per raccogliere la storia del bambino, le tappe di sviluppo, le vostre osservazioni ed eventuale documentazione. Se il bambino ha svolto di recente una valutazione neuropsichiatrica approfondita, con relazione clinica completa, questo colloquio può essere ridotto o saltato, passando direttamente all'osservazione.</p>
+            </li>
+            <li>
+              <h3>Osservazione del bambino</h3>
+              <p>2-3 incontri da 45 minuti ciascuno, con gioco spontaneo e prove standardizzate adatte all'età.</p>
+            </li>
+            <li>
+              <h3>Restituzione e relazione scritta</h3>
+              <p>Un colloquio con i genitori per condividere quanto emerso, con la consegna della relazione scritta: è sempre inclusa ed è utile per il pediatra, il neuropsichiatra infantile o la scuola.</p>
+            </li>
+          </ol>
+
+          <h2 class="service-h2">Durata e costi</h2>
+
+          <dl class="service-facts">
+            <div>
+              <dt>Numero di incontri</dt>
+              <dd>4-5 in totale (colloquio, 2-3 osservazioni, restituzione). 3-4 se si parte da una visita neuropsichiatrica recente e approfondita.</dd>
+            </div>
+            <div>
+              <dt>Costo</dt>
+              <dd><strong>60 € a incontro</strong>. Una valutazione completa costa indicativamente 240-300 €.</dd>
+            </div>
+            <div>
+              <dt>Relazione scritta</dt>
+              <dd>Sempre inclusa.</dd>
+            </div>
+            <div>
+              <dt>Dove</dt>
+              <dd>In studio a Muggiò (MB), Via Mazzini 5.</dd>
+            </div>
+          </dl>
+          <p class="service-facts-note">La fattura è una spesa sanitaria detraibile.</p>
+
+          <h2 class="service-h2">Un lavoro di rete</h2>
+          <p class="service-text">Non effettuo di routine osservazioni a scuola o al nido (sono valutabili solo in casi eccezionali), ma sono sempre disponibile al confronto con insegnanti ed educatori, con il consenso dei genitori. Lavoro in rete e in collaborazione costante con pediatri, neuropsichiatri infantili, logopedisti, psicologi e scuole del territorio.</p>
+
+          <h2 class="service-h2">Domande frequenti sulla valutazione</h2>
+{% include faq.html %}
+
+{% include service-cta.html title="Aiuta tuo figlio a fiorire" text="Un intervento precoce e mirato è la chiave per supportare lo sviluppo del bambino nelle fasi più delicate della sua crescita." %}
         </div>
       </div>
     </section>

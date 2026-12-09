@@ -1,9 +1,20 @@
 ---
 nav: "supporto"
-title: "Supporto Genitoriale e Parent Coaching | Muggiò, Monza Brianza - Veronica Tresoldi"
-description: "Supporto genitoriale e Parent Coaching a Muggiò (Monza e Brianza). Strategie educative, gestione delle crisi, giochi per lo sviluppo. Consulenze personalizzate per genitori."
+title: "Supporto Genitoriale e Parent Coaching a Muggiò (MB) e online"
+description: "Supporto genitoriale e Parent Coaching a Muggiò (Monza e Brianza) e online: incontri da 60 minuti a 60 €, consulenza singola o percorso breve di 3-4 incontri."
 preload_image: "/images/supporto-hero.svg"
-updated: 2026-10-22
+updated: 2026-12-09
+faqs:
+  - q: "Devono venire entrambi i genitori?"
+    a: "È consigliato, per allineare le strategie educative, ma può partecipare anche uno solo."
+  - q: "Il bambino deve essere presente?"
+    a: "No, è uno spazio dedicato esclusivamente agli adulti."
+  - q: "Che differenza c'è con la psicoterapia?"
+    a: "Il supporto genitoriale (Parent Coaching) non è un percorso psicoterapeutico sulle dinamiche personali profonde dell'adulto: è una consulenza psicoeducativa e pratica, centrata sullo sviluppo del bambino e su strategie concrete per gestire le fatiche quotidiane."
+  - q: "Si può fare online?"
+    a: "Sì: gli incontri di supporto genitoriale si svolgono in studio a Muggiò oppure online."
+  - q: "Quanto costa un incontro di supporto genitoriale?"
+    a: "Un incontro di 60 minuti costa 60 €. È disponibile un pacchetto da 3 incontri a 165 €."
 ---
 <!DOCTYPE html>
 <html lang="it">
@@ -19,6 +30,27 @@ updated: 2026-10-22
     "url": "{{ site.url }}/servizi/supporto-genitoriale",
     "serviceType": "Parent Coaching",
     "provider": { "@id": "{{ site.url }}/#studio" },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Consulenza singola",
+        "price": "60.00",
+        "priceCurrency": "EUR",
+        "description": "Incontro di 60 minuti, in studio o online.",
+        "url": "{{ site.url }}/servizi/supporto-genitoriale"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pacchetto da 3 incontri",
+        "price": "165.00",
+        "priceCurrency": "EUR",
+        "url": "{{ site.url }}/servizi/supporto-genitoriale"
+      }
+    ],
+    "availableChannel": [
+      { "@type": "ServiceChannel", "name": "In studio", "serviceLocation": { "@id": "{{ site.url }}/#studio" } },
+      { "@type": "ServiceChannel", "name": "Online" }
+    ],
     "areaServed": { "@type": "AdministrativeArea", "name": "Provincia di Monza e della Brianza" },
     "audience": { "@type": "PeopleAudience", "audienceType": "Genitori" }
   }
@@ -43,10 +75,12 @@ updated: 2026-10-22
     <!-- Page Hero -->
     <section class="page-hero" style="background-image: url('/images/supporto-hero.svg');"
       aria-labelledby="page-title">
-      <div class="page-hero-content reveal">
+      <div class="page-hero-content">
         <h1 id="page-title" class="page-hero-title">Supporto genitoriale</h1>
       </div>
     </section>
+
+{% include breadcrumb.html parent="Servizi" parent_url="/servizi/" current="Supporto genitoriale" %}
 
     <!-- Content -->
     <section class="section reveal">
@@ -100,13 +134,42 @@ updated: 2026-10-22
             </div>
           </div>
 
-          <!-- CTA Box -->
-          <div class="service-cta-box">
-            <h2>Facciamo squadra</h2>
-            <p>Ogni famiglia è un mondo a sé. Il mio obiettivo è fornirti le chiavi giuste per aprire nuove
-              porte nello sviluppo di tuo figlio.</p>
-            <a href="/contatti-e-prenotazioni" class="btn btn-primary">Fissa una consulenza</a>
-          </div>
+          <h2 class="service-h2">Come funziona</h2>
+
+          <p class="service-text">Potete richiedere una <strong>consulenza singola</strong>, per un dubbio mirato, oppure
+            un <strong>percorso breve di 3-4 incontri</strong> su bisogni pratici della quotidianità. Per esempio:</p>
+          <ul class="service-list">
+            <li>gestione delle emozioni, delle regole e dei momenti di crisi;</li>
+            <li>autonomie e routine quotidiane;</li>
+            <li>accompagnamento allo sviluppo attraverso il gioco più adatto all'età.</li>
+          </ul>
+
+          <h2 class="service-h2">Durata e costi</h2>
+
+          <dl class="service-facts">
+            <div>
+              <dt>Durata dell'incontro</dt>
+              <dd>60 minuti.</dd>
+            </div>
+            <div>
+              <dt>Dove</dt>
+              <dd>In studio a Muggiò (MB) oppure <strong>online</strong>.</dd>
+            </div>
+            <div>
+              <dt>Formula</dt>
+              <dd>Consulenza singola oppure percorso breve di 3-4 incontri.</dd>
+            </div>
+            <div>
+              <dt>Costo</dt>
+              <dd><strong>60 € a incontro</strong>. Pacchetto da 3 incontri: 165 €.</dd>
+            </div>
+          </dl>
+          <p class="service-facts-note">Gli incontri sono dedicati agli adulti: il bambino non è presente.</p>
+
+          <h2 class="service-h2">Domande frequenti sul supporto genitoriale</h2>
+{% include faq.html %}
+
+{% include service-cta.html title="Facciamo squadra" text="Ogni famiglia è un mondo a sé. Il mio obiettivo è fornirti le chiavi giuste per aprire nuove porte nello sviluppo di tuo figlio." %}
         </div>
       </div>
     </section>

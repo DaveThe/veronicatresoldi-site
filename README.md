@@ -12,6 +12,8 @@ Le pagine sono HTML normale. GitHub Pages le passa attraverso **Jekyll** solo pe
    - `nav.html`: menu (la voce attiva dipende da `nav:` nel front matter della pagina)
    - `footer.html`: footer, pulsante Doctolib, script
    - `icon.html`: icona dallo sprite `images/icons.svg`, es. `{% include icon.html name="phone" %}`
+   - `faq.html`: domande frequenti della pagina + dati strutturati
+   - `service-cta.html`, `breadcrumb.html`: box finale e percorso di navigazione
 2. **Esclusioni**: i file elencati in `_config.yml` sotto `exclude` restano nel repository ma non
    vengono pubblicati (documentazione, `email_template.html`, `images/originali/`…).
 
@@ -67,8 +69,18 @@ updated: 2026-10-22          # data di ultima modifica, finisce nella sitemap
    Una foto pubblicata non dovrebbe superare circa 150 KB.
 
 ### Modificare una FAQ
-Modifica la domanda nella pagina **e** nel blocco JSON-LD in cima a `faq.html`: Google vuole che
-coincidano.
+Le domande sono nell'elenco `faqs:` in cima alla pagina (`faq.html` e le tre pagine servizi):
+`q` è la domanda, `a` la risposta. La parte visibile e i dati per Google si generano da lì
+(`_includes/faq.html`), quindi restano sempre allineati.
+
+### Prezzi
+I prezzi compaiono in: pagine servizi (testo, FAQ e blocco JSON-LD `offers`), `servizi/index.html`,
+`faq.html`, `_includes/schema.html` (`hasOfferCatalog`) e `llms.txt`. Se cambiano, aggiornali ovunque
+(cerca `€` e `"price"`), e tienili uguali a quelli su Doctolib.
+
+### llms.txt
+`llms.txt` è un riassunto del sito pensato per gli assistenti AI (ChatGPT, Claude, Perplexity…).
+Va aggiornato quando cambiano servizi, prezzi, orari o contatti.
 
 ### Modulo contatti (EmailJS)
 Service ID e template ID sono in `script.js`, la public key in `contatti-e-prenotazioni.html`.

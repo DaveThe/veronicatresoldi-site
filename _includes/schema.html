@@ -39,6 +39,35 @@
           "closes": "20:00"
         },
         "founder": { "@id": "{{ site.url }}/#veronica" },
+        "currenciesAccepted": "EUR",
+        "availableLanguage": "it",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servizi di neuropsicomotricità",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "price": "60.00",
+              "priceCurrency": "EUR",
+              "description": "A incontro; valutazione completa in 4-5 incontri, relazione scritta inclusa",
+              "itemOffered": { "@type": "Service", "name": "Valutazione neuropsicomotoria", "url": "{{ site.url }}/servizi/valutazione" }
+            },
+            {
+              "@type": "Offer",
+              "price": "50.00",
+              "priceCurrency": "EUR",
+              "description": "A seduta di 45 minuti",
+              "itemOffered": { "@type": "Service", "name": "Trattamento neuropsicomotorio", "url": "{{ site.url }}/servizi/trattamento" }
+            },
+            {
+              "@type": "Offer",
+              "price": "60.00",
+              "priceCurrency": "EUR",
+              "description": "A incontro di 60 minuti, in studio o online",
+              "itemOffered": { "@type": "Service", "name": "Supporto genitoriale", "url": "{{ site.url }}/servizi/supporto-genitoriale" }
+            }
+          ]
+        },
         "sameAs": [
           "{{ site.google_review_url }}",
           "https://www.doctolib.it/neuropsicomotricista/muggio/veronica-tresoldi"
@@ -50,6 +79,8 @@
         "name": "Veronica Tresoldi",
         "jobTitle": "Terapista della Neuro e Psicomotricità dell'Età Evolutiva (TNPEE)",
         "description": "Neuropsicomotricista specializzata nello sviluppo infantile, nell'autismo e nei disturbi dello sviluppo. Parent Coach.",
+        "disambiguatingDescription": "Terapista della neuro e psicomotricità dell'età evolutiva con studio a Muggiò (MB), iscritta all'Albo TNPEE n. 578",
+        "sameAs": ["https://www.doctolib.it/neuropsicomotricista/muggio/veronica-tresoldi"],
         "image": "{{ site.url }}/images/veronica.webp",
         "url": "{{ site.url }}/chi-sono",
         "email": "veronicatresoldi.tnpee@gmail.com",
@@ -91,6 +122,17 @@
         "url": "{{ site.url }}/",
         "inLanguage": "it-IT",
         "publisher": { "@id": "{{ site.url }}/#studio" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "{{ site.url }}{{ page.url | replace: 'index.html', '' | replace: '.html', '' }}#webpage",
+        "url": "{{ site.url }}{{ page.url | replace: 'index.html', '' | replace: '.html', '' }}",
+        "name": {{ page.title | jsonify }},
+        "description": {{ page.description | jsonify }},
+        "inLanguage": "it-IT",
+        "isPartOf": { "@id": "{{ site.url }}/#website" },
+        "about": { "@id": "{{ site.url }}/#studio" }{% if page.updated %},
+        "dateModified": "{{ page.updated }}"{% endif %}
       }
     ]
   }

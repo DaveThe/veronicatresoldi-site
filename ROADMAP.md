@@ -17,20 +17,35 @@ e l'altra.
   8. Cosa succede durante la prima valutazione
   Struttura tecnica prevista: cartella `approfondimenti/` con una pagina per articolo, indice,
   dati strutturati `Article` con autore `#veronica`.
-- [ ] **Pagine servizi più complete**: proposta in `docs/proposte-pagine-servizi.md`, servono le
-  risposte di Veronica (età, numero incontri, prezzi…).
+- [ ] **Rilettura di Veronica** delle tre pagine servizi ampliate e delle due FAQ nuove
+  ("Quanto costano gli incontri?", "Dove si trova lo studio?").
 - [ ] **Posizione dei pulsanti** (Doctolib / quiz / contatti): scegliere un'opzione in
   `docs/proposte-pulsanti.md`.
-- [ ] **Template EmailJS**: copiare `email_template.html` aggiornato (nuovo campo `{{phone}}`) nella
+- [ ] **Template EmailJS**: copiare `email_template.html` aggiornato (campo `{{phone}}`) nella
   dashboard EmailJS.
-- [ ] **Statistiche GoatCounter**: creare l'account e inserire il codice in `_config.yml`
-  (`goatcounter_code`).
+- [ ] **Statistiche GoatCounter**: creare l'account e inserire il codice in `_config.yml`.
 - [ ] **Privacy policy**: far rivedere il testo a un legale.
-- [ ] **Recensioni**: chiedere alle famiglie una recensione Google (link in `_config.yml`,
-  `google_review_url`). Quando ci saranno recensioni reali si potrà valutare di mostrarle sul sito.
+- [ ] **Recensioni**: chiedere alle famiglie una recensione Google.
+- [ ] **Foto reali dello studio**: le intestazioni delle pagine servizi sono ancora disegni
+  segnaposto e le foto sono di repertorio. Foto vere della stanza e dei materiali aiutano fiducia,
+  scheda Google e ricerca per immagini.
+- [ ] **Link ai profili ufficiali** da aggiungere in `_includes/schema.html` (`sameAs`): scheda
+  nell'elenco dell'Ordine TSRM-PSTRP, LinkedIn, eventuali altri profili. Servono a distinguere
+  Veronica dalle omonime (c'è una psicologa con lo stesso nome).
+
+## Idee tecniche non ancora fatte
+
+- Pagina "Dove ricevo" dedicata (mappa, parcheggio, comuni vicini).
+- CSS: `styles.css` pesa 53 KB con regole non più usate; si può ripulire e minimizzare.
+- Sezione "In breve" in cima alle pagine servizi (3 righe: per chi, quanto dura, quanto costa).
+- IndexNow per avvisare Bing a ogni pubblicazione.
 
 ## Fatto
 
+- 2026-12: pagine servizi ampliate con le risposte di Veronica (età, passi, durata, prezzi, FAQ);
+  FAQ generate dal front matter; prezzi nei dati strutturati; `llms.txt`; contenuti visibili anche
+  senza JavaScript; percorso di navigazione visibile; titoli e descrizioni accorciati; gerarchia dei
+  titoli corretta.
 - 2026-10: audit, ottimizzazione immagini, Jekyll con include ed esclusioni, dati strutturati unificati,
   FAQ allineate, privacy e cookie policy aggiornate, modulo contatti migliorato, pagina 404, font e icone
   ospitati sul sito, albo n. 578, sezione "Dove si trova lo studio", testimonianze di esempio rimosse.
@@ -38,6 +53,8 @@ e l'altra.
 ## Da fare fuori dal sito (a cura del proprietario)
 
 - Google Search Console e Bing Webmaster Tools: verificare il dominio, inviare `sitemap.xml`.
-- Scheda Google Business: categoria, foto, orari, post periodici, recensioni.
+  Bing conta anche per le risposte di ChatGPT e Copilot.
+- Scheda Google Business: categoria, foto, orari, servizi con prezzi, post periodici, recensioni.
 - Iscrizione agli elenchi: neuropsicomotricista.it, MioDottore, Pagine Gialle, elenco TNPEE dell'Ordine.
   Nome, indirizzo e telefono identici ovunque.
+- Repository GitHub pubblico: i file "non pubblicati" (questo incluso) restano leggibili su GitHub.
