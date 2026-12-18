@@ -82,9 +82,13 @@ I prezzi compaiono in: pagine servizi (testo, FAQ e blocco JSON-LD `offers`), `s
 `llms.txt` è un riassunto del sito pensato per gli assistenti AI (ChatGPT, Claude, Perplexity…).
 Va aggiornato quando cambiano servizi, prezzi, orari o contatti.
 
-### Modulo contatti (EmailJS)
-Service ID e template ID sono in `script.js`, la public key in `contatti-e-prenotazioni.html`.
-Il template email è nella dashboard EmailJS; `email_template.html` ne è una copia di riferimento.
+### Modulo contatti (EmailJS, in migrazione verso Resend)
+Finché `form_endpoint` in `_config.yml` è vuoto il modulo usa EmailJS: service ID e template ID sono
+in `script.js`, la public key in `contatti-e-prenotazioni.html`; `email_template.html` è una copia
+di riferimento del template.
+Quando `form_endpoint` contiene l'indirizzo della funzione in `workers/contact-form/` (Cloudflare
+Worker che invia con Resend), il modulo usa quella e EmailJS non viene più caricato.
+Istruzioni complete in `workers/contact-form/README.md`.
 
 ### Statistiche (GoatCounter, senza cookie)
 1. Crea un account gratuito su [goatcounter.com](https://www.goatcounter.com) (es. codice `veronicatresoldi`).

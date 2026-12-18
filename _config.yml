@@ -13,6 +13,10 @@ google_review_url: "https://share.google/7ST7BjH1kM1w3kOdv"
 # Codice GoatCounter (statistiche senza cookie). Lasciare vuoto per disattivarle.
 goatcounter_code: ""
 
+# Modulo contatti: indirizzo della funzione che invia le email con Resend
+# (vedi workers/contact-form/README.md). Finché è vuoto il modulo usa EmailJS.
+form_endpoint: ""
+
 # File e cartelle che restano nel repository ma NON vengono pubblicati
 exclude:
   - README.md
@@ -21,6 +25,7 @@ exclude:
   - WCAG-ANALYSIS.md
   - ROADMAP.md
   - docs/
+  - workers/
   - email_template.html
   - images/originali/
   - Gemfile

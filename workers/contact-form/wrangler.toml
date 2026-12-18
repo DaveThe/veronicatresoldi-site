@@ -1,0 +1,12 @@
+# Serve solo se si pubblica la funzione da terminale (npx wrangler deploy).
+# Dalla dashboard Cloudflare basta incollare worker.js e impostare le variabili a mano.
+name = "veronicatresoldi-contact-form"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+TO_EMAIL = "veronicatresoldi.tnpee@gmail.com"
+FROM_EMAIL = "Sito Veronica Tresoldi <modulo@veronicatresoldi.it>"
+ALLOWED_ORIGIN = "https://veronicatresoldi.it"
+
+# La chiave di Resend NON va qui: npx wrangler secret put RESEND_API_KEY

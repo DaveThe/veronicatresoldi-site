@@ -50,12 +50,18 @@
     </div>
   </footer>
 
-  <!-- Prenotazione online Doctolib -->
-  <a href="{{ site.doctolib_url | escape }}" class="doctolib-fab" target="_blank" rel="noopener"
-    data-goatcounter-click="doctolib-fab" data-goatcounter-title="Doctolib (pulsante fisso)">
-    {% include icon.html name="calendar-check" %}
-    <span>Prenota online <span class="doctolib-fab-brand">su Doctolib</span></span>
-  </a>
+  <!-- Barra fissa in basso (solo telefono e tablet): quiz + prenotazione -->
+  <div class="mobile-bar" id="mobile-bar">
+    <button type="button" class="mobile-bar-btn mobile-bar-quiz" id="mobile-bar-quiz" hidden>
+      {% include icon.html name="compass" %}
+      <span>Da dove inizio?</span>
+    </button>
+    <a href="{{ site.doctolib_url | escape }}" class="mobile-bar-btn mobile-bar-book" target="_blank" rel="noopener"
+      data-goatcounter-click="doctolib-barra" data-goatcounter-title="Doctolib (barra in basso)">
+      {% include icon.html name="calendar-check" %}
+      <span>Prenota</span>
+    </a>
+  </div>
 
   <script src="/script.js" defer></script>
 {%- if site.goatcounter_code != "" %}

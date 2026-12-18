@@ -107,7 +107,7 @@ updated: 2026-12-09
 
           <!-- Form Column -->
           <div class="contact-form-card">
-            <form id="contact-form">
+            <form id="contact-form"{% if site.form_endpoint != "" %} data-endpoint="{{ site.form_endpoint | escape }}"{% endif %}>
               <div class="form-group">
                 <label for="name">Nome del genitore</label>
                 <input type="text" id="name" name="name" placeholder="Inserisci il tuo nome" autocomplete="name"
@@ -162,10 +162,12 @@ updated: 2026-12-09
   </main>
 
 {% include footer.html %}
+{%- if site.form_endpoint == "" %}
   <script src="/js/emailjs-4.4.1.min.js"></script>
   <script>
     emailjs.init({ publicKey: "8j9Vo1Q-WL1GQGUAp" });
   </script>
+{%- endif %}
 </body>
 
 </html>

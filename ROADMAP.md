@@ -5,33 +5,29 @@ e l'altra.
 
 ## In attesa di qualcuno
 
-- [ ] **Sezione "Approfondimenti" (blog)**: in attesa del via di Veronica.
-  Argomenti proposti (1–2 articoli al mese, 600–1000 parole, con link alle pagine servizi):
-  1. Quando preoccuparsi se il bambino impugna male la matita
-  2. Differenza tra neuropsicomotricista e psicomotricista
-  3. Le tappe dello sviluppo motorio da 0 a 3 anni
-  4. Quanto costa una valutazione neuropsicomotoria (e come funziona la detrazione)
-  5. Neuropsicomotricità e autismo: come può aiutare
-  6. Bambino goffo o disprassia? Segnali e cosa fare
-  7. Crisi di rabbia a 3–5 anni: strategie pratiche per i genitori
-  8. Cosa succede durante la prima valutazione
-  Struttura tecnica prevista: cartella `approfondimenti/` con una pagina per articolo, indice,
-  dati strutturati `Article` con autore `#veronica`.
+- [ ] **Blog ("Approfondimenti")**: le 8 bozze sono in `docs/bozze-articoli/` (non pubblicate).
+  Veronica deve leggerle, correggerle e confermare i punti segnati **[DA VERIFICARE]**.
+  Dopo l'approvazione: creare cartella `approfondimenti/` con una pagina per articolo, indice,
+  dati strutturati `Article` con autore `#veronica`, link dalle pagine servizi. Partire con 2-3
+  articoli, poi uno al mese.
 - [ ] **Rilettura di Veronica** delle tre pagine servizi ampliate e delle due FAQ nuove
   ("Quanto costano gli incontri?", "Dove si trova lo studio?").
-- [ ] **Posizione dei pulsanti** (Doctolib / quiz / contatti): scegliere un'opzione in
-  `docs/proposte-pulsanti.md`.
-- [ ] **Template EmailJS**: copiare `email_template.html` aggiornato (campo `{{phone}}`) nella
-  dashboard EmailJS.
+- [ ] **Modulo contatti con Resend**: codice e istruzioni pronti in `workers/contact-form/`.
+  Mancano i passi del proprietario: account Resend + record DNS del dominio, Worker su Cloudflare
+  con la chiave, poi indirizzo del Worker in `form_endpoint` (`_config.yml`). Fino ad allora il
+  modulo usa EmailJS. A migrazione fatta: aggiornare privacy e cookie policy, togliere EmailJS.
+- [ ] **Template EmailJS** (solo finché Resend non è attivo): copiare `email_template.html`
+  aggiornato (campo `{{phone}}`) nella dashboard EmailJS, altrimenti il telefono non arriva.
 - [ ] **Statistiche GoatCounter**: creare l'account e inserire il codice in `_config.yml`.
 - [ ] **Privacy policy**: far rivedere il testo a un legale.
-- [ ] **Recensioni**: chiedere alle famiglie una recensione Google.
-- [ ] **Foto reali dello studio**: le intestazioni delle pagine servizi sono ancora disegni
+- [ ] **Recensioni**: chiedere alle famiglie una recensione Google. Quando ci sono recensioni vere,
+  inserirle in home (testo, nome o iniziali, fonte Google/Doctolib). Niente testimonianze inventate.
+- [ ] **Foto reali dello studio** (RICORDARLO al proprietario a ogni giro: al momento non ne ha): le intestazioni delle pagine servizi sono ancora disegni
   segnaposto e le foto sono di repertorio. Foto vere della stanza e dei materiali aiutano fiducia,
   scheda Google e ricerca per immagini.
-- [ ] **Link ai profili ufficiali** da aggiungere in `_includes/schema.html` (`sameAs`): scheda
-  nell'elenco dell'Ordine TSRM-PSTRP, LinkedIn, eventuali altri profili. Servono a distinguere
-  Veronica dalle omonime (c'è una psicologa con lo stesso nome).
+- [ ] **Link alla scheda dell'albo**: LinkedIn è già in `sameAs`. Manca un indirizzo pubblico
+  della scheda di Veronica nell'elenco dell'Ordine TSRM-PSTRP (non trovato online: chiedere a
+  Veronica se dalla sua area riservata o dalla ricerca iscritti dell'Ordine risulta un link).
 
 ## Idee tecniche non ancora fatte
 
@@ -42,6 +38,9 @@ e l'altra.
 
 ## Fatto
 
+- 2026-12: pulsanti, opzione A: barra fissa in basso su telefono e tablet ("Da dove inizio?" +
+  "Prenota"), "Prenota online" nel menu su computer, tolto il pulsante Doctolib flottante;
+  LinkedIn nei dati strutturati; modulo contatti pronto per Resend; bozze degli 8 articoli.
 - 2026-12: pagine servizi ampliate con le risposte di Veronica (età, passi, durata, prezzi, FAQ);
   FAQ generate dal front matter; prezzi nei dati strutturati; `llms.txt`; contenuti visibili anche
   senza JavaScript; percorso di navigazione visibile; titoli e descrizioni accorciati; gerarchia dei

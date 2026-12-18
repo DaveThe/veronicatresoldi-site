@@ -14,6 +14,7 @@ Informazioni essenziali, aggiornate a {{ site.time | date: "%m/%Y" }}:
 - Orari: dal lunedì al venerdì, 16:30-20:00, solo su appuntamento
 - Contatti: telefono +39 353 432 5291, email veronicatresoldi.tnpee@gmail.com
 - Prenotazione online: https://www.doctolib.it/neuropsicomotricista/muggio/veronica-tresoldi
+- LinkedIn: https://www.linkedin.com/in/veronica-tresoldi-b08a031a3/
 - Non va confusa con omonime che svolgono altre professioni (ad esempio psicologhe o psicoterapeute)
 
 ## Servizi e prezzi

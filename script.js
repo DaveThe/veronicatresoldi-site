@@ -297,6 +297,16 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         document.body.insertAdjacentHTML('beforeend', quizHTML);
         initQuiz();
+
+        // Barra in basso (telefono/tablet): il pulsante "Da dove inizio?" apre lo stesso quiz
+        const barQuizBtn = document.getElementById('mobile-bar-quiz');
+        if (barQuizBtn) {
+            barQuizBtn.hidden = false;
+            barQuizBtn.addEventListener('click', () => {
+                trackEvent('quiz-aperto-barra', 'Quiz aperto dalla barra in basso');
+                document.getElementById('open-quiz').click();
+            });
+        }
     }
 
     function initQuiz() {
@@ -328,7 +338,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const closeModal = () => {
             quizModal.classList.remove('active');
             document.body.style.overflow = '';
-            openQuizBtn.focus();
+            // Il focus torna al pulsante visibile (tondo su computer, barra su telefono)
+            const barBtn = document.getElementById('mobile-bar-quiz');
+            const opener = openQuizBtn.getClientRects().length ? openQuizBtn : barBtn;
+            if (opener) opener.focus();
         };
 
         closeQuizBtn.addEventListener('click', closeModal);
@@ -510,7 +523,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) { /* storage non disponibile */ }
     }
 
-    // 3. EmailJS Form Handling
+    // 3. Invio del modulo contatti
+    // Se nel sito è configurato "form_endpoint" (funzione che invia con Resend) si usa quello,
+    // altrimenti si continua con EmailJS.
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         const submitBtn = contactForm.querySelector('button[type="submit"]');
@@ -536,7 +551,18 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.innerText = 'Invio in corso...';
             setStatus('info', '');
 
-            emailjs.sendForm('service_grl7mok', 'template_cgp5o94', this)
+            const endpoint = contactForm.dataset.endpoint;
+            const sending = endpoint
+                ? fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+                }).then((res) => {
+                    if (!res.ok) throw new Error('Risposta ' + res.status);
+                })
+                : emailjs.sendForm('service_grl7mok', 'template_cgp5o94', this);
+
+            sending
                 .then(() => {
                     contactForm.reset();
                     submitBtn.innerText = 'Messaggio inviato!';

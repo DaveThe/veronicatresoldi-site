@@ -1876,7 +1876,7 @@ button:focus {
 /* Quiz FAB & Modal */
 .quiz-fab {
     position: fixed;
-    bottom: 80px;
+    bottom: 30px;
     right: 30px;
     width: 70px;
     height: 70px;
@@ -2468,41 +2468,79 @@ button.quiz-option:focus {
     text-decoration: underline;
 }
 
-/* Pulsante fisso di prenotazione Doctolib */
-.doctolib-fab {
-    position: fixed;
-    bottom: 16px;
-    right: 16px;
-    z-index: 950;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    height: 48px;
-    padding: 0 22px;
-    border-radius: 24px;
-    background-color: #107aca;
-    color: #ffffff;
-    font-family: 'Lato', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: var(--shadow-lg);
-    transition: var(--transition);
-}
-
-.doctolib-fab:hover,
-.doctolib-fab:focus-visible {
-    background-color: #0b5f9f;
-    color: #ffffff;
-}
-
-/* Sotto la finestra del quiz */
-body:has(.quiz-modal.active) .doctolib-fab {
+/* Barra fissa in basso su telefono e tablet: quiz + prenotazione */
+.mobile-bar {
     display: none;
 }
 
-@media (max-width: 480px) {
-    .doctolib-fab-brand {
+@media (max-width: 1024px) {
+    .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 950;
+        display: flex;
+        background-color: #ffffff;
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.14);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .mobile-bar-btn {
+        flex: 1 1 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 56px;
+        padding: 0 10px;
+        border: none;
+        font-family: 'Lato', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-bar-btn[hidden] {
+        display: none;
+    }
+
+    .mobile-bar-quiz {
+        background-color: #ffffff;
+        color: var(--primary-color);
+    }
+
+    .mobile-bar-book,
+    .mobile-bar-book:hover,
+    .mobile-bar-book:focus-visible {
+        background-color: var(--primary-color);
+        color: #ffffff;
+    }
+
+    .mobile-bar-btn:focus-visible {
+        outline: 3px solid var(--accent-color);
+        outline-offset: -3px;
+    }
+
+    /* La barra sostituisce il pulsante tondo del quiz */
+    .quiz-fab {
+        display: none;
+    }
+
+    /* Spazio perché la barra non copra la fine della pagina */
+    body {
+        padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body:has(.quiz-modal.active) .mobile-bar {
+        display: none;
+    }
+}
+
+@media print {
+    .mobile-bar {
         display: none;
     }
 }

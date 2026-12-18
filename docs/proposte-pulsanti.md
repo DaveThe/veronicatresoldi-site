@@ -1,6 +1,8 @@
 # Proposta: posizione dei pulsanti di prenotazione
 
-> Stato: **da scegliere**.
+> Stato: **scelta e realizzata l'opzione A** (dicembre 2026). La barra in basso compare fino a
+> 1024 px di larghezza, cioè dove il menu diventa "a hamburger"; sulla pagina Contatti mostra solo
+> "Prenota".
 > Già fatto: in fondo al quiz il pulsante principale ora è **"Prenota su Doctolib"**, con
 > "Preferisco scriverti prima" come alternativa (porta al modulo precompilato).
 

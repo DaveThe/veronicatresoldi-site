@@ -30,7 +30,8 @@
         </li>
         <li><a href="/contatti-e-prenotazioni" class="nav-link{% if page.nav == 'contatti' %} active" aria-current="page{% endif %}">Contatti e prenotazioni</a></li>
         <li><a href="/faq" class="nav-link{% if page.nav == 'faq' %} active" aria-current="page{% endif %}">FAQ</a></li>
-        <li><a href="/contatti-e-prenotazioni" class="btn btn-primary nav-cta">Richiedi valutazione</a></li>
+        <li><a href="{{ site.doctolib_url | escape }}" class="btn btn-primary nav-cta" target="_blank" rel="noopener"
+            data-goatcounter-click="doctolib-nav" data-goatcounter-title="Doctolib (menu)">Prenota online</a></li>
       </ul>
     </div>
   </nav>
