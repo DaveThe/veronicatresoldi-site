@@ -25,9 +25,10 @@ e l'altra.
 - [ ] **Foto reali dello studio** (RICORDARLO al proprietario a ogni giro: al momento non ne ha): le intestazioni delle pagine servizi sono ancora disegni
   segnaposto e le foto sono di repertorio. Foto vere della stanza e dei materiali aiutano fiducia,
   scheda Google e ricerca per immagini.
-- [ ] **Link alla scheda dell'albo**: LinkedIn è già in `sameAs`. Manca un indirizzo pubblico
-  della scheda di Veronica nell'elenco dell'Ordine TSRM-PSTRP (non trovato online: chiedere a
-  Veronica se dalla sua area riservata o dalla ricerca iscritti dell'Ordine risulta un link).
+- [ ] **Link "verifica l'iscrizione all'albo"** (in attesa del sì del proprietario): la ricerca
+  iscritti dell'Ordine è https://albo.alboweb.net/registry/search ma non dà una pagina dedicata per
+  ogni iscritto, quindi NON va in `sameAs`. Possibile solo un link visibile accanto al numero
+  d'albo in "Chi sono".
 
 ## Idee tecniche non ancora fatte
 
