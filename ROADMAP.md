@@ -25,10 +25,6 @@ e l'altra.
 - [ ] **Foto reali dello studio** (RICORDARLO al proprietario a ogni giro: al momento non ne ha): le intestazioni delle pagine servizi sono ancora disegni
   segnaposto e le foto sono di repertorio. Foto vere della stanza e dei materiali aiutano fiducia,
   scheda Google e ricerca per immagini.
-- [ ] **Link "verifica l'iscrizione all'albo"** (in attesa del sì del proprietario): la ricerca
-  iscritti dell'Ordine è https://albo.alboweb.net/registry/search ma non dà una pagina dedicata per
-  ogni iscritto, quindi NON va in `sameAs`. Possibile solo un link visibile accanto al numero
-  d'albo in "Chi sono".
 
 ## Idee tecniche non ancora fatte
 
@@ -39,6 +35,9 @@ e l'altra.
 
 ## Fatto
 
+- 2026-12: link "verifica l'iscrizione" accanto al numero d'albo in "Chi sono", verso la ricerca
+  iscritti https://albo.alboweb.net/registry/search (non dà una pagina per iscritto, quindi non è
+  in `sameAs`).
 - 2026-12: pulsanti, opzione A: barra fissa in basso su telefono e tablet ("Da dove inizio?" +
   "Prenota"), "Prenota online" nel menu su computer, tolto il pulsante Doctolib flottante;
   LinkedIn nei dati strutturati; modulo contatti pronto per Resend; bozze degli 8 articoli.

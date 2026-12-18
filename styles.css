@@ -2811,3 +2811,8 @@ button.quiz-option:focus {
         scroll-behavior: auto;
     }
 }
+
+.albo-badge a {
+    color: inherit;
+    text-decoration: underline;
+}
