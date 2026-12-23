@@ -6,7 +6,14 @@
 {%- assign canonical_path = page.url | replace: 'index.html', '' | replace: '.html', '' -%}
 {%- assign og_image = page.og_image | default: '/images/og-image.jpg' -%}
   <meta charset="UTF-8">
-  <script>document.documentElement.className = 'js';</script>
+  <script>
+    // La classe "js" attiva le animazioni di ingresso (.reveal). Se script.js tarda oltre 3 secondi
+    // o non arriva, la classe viene tolta e i contenuti restano visibili.
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!window.revealReady) document.documentElement.classList.remove('js');
+    }, 3000);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- SEO -->

@@ -3,9 +3,7 @@ nav: "home"
 title: "Veronica Tresoldi | Neuropsicomotricista a Muggiò (Monza Brianza)"
 description: "Veronica Tresoldi, neuropsicomotricista (TNPEE) con studio a Muggiò, vicino a Monza. Valutazione, trattamento neuropsicomotorio e supporto genitoriale."
 og_description: "Sostengo lo sviluppo armonioso dei bambini e accompagno i genitori con percorsi personalizzati. Valutazione, trattamento e supporto genitoriale."
-preload_image: "/images/trenino-header.webp"
-preload_image_mobile: "/images/trenino-header-960.webp"
-updated: 2026-12-09
+updated: 2026-12-23
 ---
 <!DOCTYPE html>
 <html lang="it">
@@ -18,30 +16,37 @@ updated: 2026-12-09
 {% include nav.html %}
 
   <main id="main-content" tabindex="-1">
-    <!-- Hero Section -->
-    <section class="hero hero-home" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <h1 id="hero-title" class="hero-title">Veronica Tresoldi
-          <span class="hero-subtitle">Terapista della Neuro e Psicomotricità dell'Età Evolutiva a Muggiò (Monza e
-            Brianza)</span>
-        </h1>
-        <div class="cta-center" style="margin-top: 40px;">
-          <a href="/contatti-e-prenotazioni" class="btn btn-primary">Richiedi una valutazione</a>
+    <!-- Primo schermo: la frase di Veronica, la sua firma (H1) e il suo ritratto -->
+    <section class="hero-home" aria-labelledby="hero-title">
+      <div class="container hero-home-grid">
+        <div class="hero-home-text">
+          <p class="hero-statement">Sostengo lo sviluppo armonioso dei bambini e accompagno i&nbsp;genitori con percorsi
+            personalizzati</p>
+          <h1 id="hero-title" class="hero-signature">Veronica Tresoldi
+            <span class="hero-signature-role">Terapista della Neuro e Psicomotricità dell'Età Evolutiva a Muggiò (Monza e
+              Brianza)</span>
+          </h1>
+          <div class="hero-actions">
+            <a href="/contatti-e-prenotazioni" class="btn btn-primary">Richiedi una valutazione</a>
+            <!-- Compare solo quando script.js ha preparato il quiz -->
+            <button type="button" class="btn btn-outline-light btn-icon hero-quiz" data-open-quiz="hero" hidden>
+              {% include icon.html name="compass" %}
+              <span>Da dove inizio?</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-home-portrait">
+          <img src="/images/veronica.webp"
+            srcset="/images/veronica-400.webp 400w, /images/veronica.webp 800w, /images/veronica-1200.webp 1200w"
+            sizes="(max-width: 699px) 90vw, 440px"
+            alt="Veronica Tresoldi, neuropsicomotricista con studio a Muggiò (MB)"
+            width="800" height="1000" fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
 
-    <!-- Mission Section -->
-    <section class="section mission-highlight reveal" aria-labelledby="mission-statement">
-      <div class="container">
-        <h2 id="mission-statement">
-          Sostengo lo sviluppo armonioso dei bambini e accompagno i genitori con percorsi personalizzati
-        </h2>
-      </div>
-    </section>
-
     <!-- Aree di Intervento Section -->
-    <section class="section reveal" aria-labelledby="intervento-title">
+    <section class="section" aria-labelledby="intervento-title">
       <div class="container">
         <h2 id="intervento-title" class="section-title">Quando rivolgersi a un neuropsicomotricista?</h2>
         <p style="text-align: center; max-width: 800px; margin: 0 auto;">Ogni bambino ha i suoi tempi, ma alcuni
@@ -82,40 +87,40 @@ updated: 2026-12-09
               gestire le emozioni e a relazionarsi positivamente con gli altri.</p>
           </div>
         </div>
+
+        <!-- Passo successivo dopo i segnali: apre il quiz (compare solo con script.js) -->
+        <div class="cta-center">
+          <button type="button" class="btn btn-outline btn-icon" data-open-quiz="segnali" hidden>
+            {% include icon.html name="compass" %}
+            <span>Da dove inizio?</span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Chi Sono Preview -->
-    <section class="section reveal" aria-labelledby="chi-sono-title">
+    <!-- Chi Sono Preview (il ritratto è nel primo schermo) -->
+    <section class="section" aria-labelledby="chi-sono-title">
       <div class="container">
-        <div class="content-grid">
-          <div class="content-image">
-            <img src="/images/veronica-400.webp"
-              srcset="/images/veronica-400.webp 400w, /images/veronica.webp 800w" sizes="(max-width: 480px) 90vw, 400px"
-              alt="Veronica Tresoldi, neuropsicomotricista con studio a Muggiò (MB)"
-              width="400" height="500" loading="lazy"
-              style="border-radius: 30px; box-shadow: var(--shadow-lg);">
-          </div>
-          <div class="content-text">
-            <h2 id="chi-sono-title" class="section-title"
-              style="text-align: left; border: none; padding: 0;"><a href="/chi-sono">Chi sono</a>
-            </h2>
-            <p>Sono <strong>Veronica Tresoldi</strong>, <strong>terapista della neuro e psicomotricità
-                dell'età evolutiva</strong>. Lavoro con bambini per favorire lo <em>sviluppo motorio,
-                cognitivo, relazionale ed emotivo</em>. Attraverso percorsi su misura e giochi mirati,
-              aiuto ogni bambino a esprimere il proprio potenziale. Supporto anche i genitori con
-              consulenze pratiche e strumenti educativi efficaci. Scopri di più sulla <a
-                href="/chi-sono">mia formazione e il mio approccio</a>.</p>
-            <div class="cta-center" style="text-align: left;">
-              <a href="/chi-sono" class="btn btn-primary">Scopri di più su di me</a>
-            </div>
-          </div>
+        <h2 id="chi-sono-title" class="section-title"><a href="/chi-sono">Chi sono</a></h2>
+        <div class="about-preview">
+          <p>Sono <strong>Veronica Tresoldi</strong>, <strong>terapista della neuro e psicomotricità
+              dell'età evolutiva</strong>. Lavoro con bambini per favorire lo <em>sviluppo motorio,
+              cognitivo, relazionale ed emotivo</em>. Attraverso percorsi su misura e giochi mirati,
+            aiuto ogni bambino a esprimere il proprio potenziale. Supporto anche i genitori con
+            consulenze pratiche e strumenti educativi efficaci. Scopri di più sulla <a
+              href="/chi-sono">mia formazione e il mio approccio</a>.</p>
+          <p class="albo-badge">{% include icon.html name="user-check" %} Iscritta all'Albo TNPEE dell'Ordine
+            TSRM-PSTRP di Milano, Como, Lecco, Lodi, Monza Brianza e Sondrio, <strong>n. 578</strong>
+            (<a href="https://albo.alboweb.net/registry/search" target="_blank" rel="noopener">verifica l'iscrizione</a>)</p>
+          <p class="about-preview-more">
+            <a href="/chi-sono" class="link-more">Scopri di più su di me {% include icon.html name="chevron-right" %}</a>
+          </p>
         </div>
       </div>
     </section>
 
     <!-- Come Funziona Section -->
-    <section class="section-alt reveal" aria-labelledby="percorso-title">
+    <section class="section section-alt" aria-labelledby="percorso-title">
       <div class="container">
         <h2 id="percorso-title" class="section-title">Come funziona il percorso?</h2>
         <div class="process-steps">
@@ -144,9 +149,9 @@ updated: 2026-12-09
     </section>
 
     <!-- Servizi Section -->
-    <section class="section reveal" aria-labelledby="servizi-title">
+    <section class="section" aria-labelledby="servizi-title">
       <div class="container">
-        <h2 id="servizi-title" class="visually-hidden">I miei servizi</h2>
+        <h2 id="servizi-title" class="section-title">I miei servizi</h2>
         <div class="services-preview">
           <!-- Valutazione -->
           <article class="service-card">
@@ -163,7 +168,7 @@ updated: 2026-12-09
               <p>Osservazione strutturata del bambino per individuare punti di forza e difficoltà nello
                 sviluppo motorio, linguistico, cognitivo e relazionale.</p>
               <div class="service-card-cta">
-                <a href="/servizi/valutazione" class="btn btn-primary btn-sm">Scopri di più</a>
+                <a href="/servizi/valutazione" class="link-more">Scopri di più {% include icon.html name="chevron-right" %}</a>
               </div>
             </div>
           </article>
@@ -183,7 +188,7 @@ updated: 2026-12-09
               <p>Percorsi personalizzati per sviluppare abilità motorie, cognitive, linguistiche ed
                 emotive attraverso il gioco e attività funzionali.</p>
               <div class="service-card-cta">
-                <a href="/servizi/trattamento" class="btn btn-primary btn-sm">Scopri di più</a>
+                <a href="/servizi/trattamento" class="link-more">Scopri di più {% include icon.html name="chevron-right" %}</a>
               </div>
             </div>
           </article>
@@ -203,8 +208,7 @@ updated: 2026-12-09
               <p>Consulenze pratiche e Parent Coaching per affrontare le sfide educative quotidiane e
                 rafforzare la relazione genitore-figlio.</p>
               <div class="service-card-cta">
-                <a href="/servizi/supporto-genitoriale" class="btn btn-primary btn-sm">Scopri di
-                  più</a>
+                <a href="/servizi/supporto-genitoriale" class="link-more">Scopri di più {% include icon.html name="chevron-right" %}</a>
               </div>
             </div>
           </article>
@@ -213,7 +217,7 @@ updated: 2026-12-09
     </section>
 
     <!-- Dove si trova lo studio -->
-    <section class="section section-alt reveal" aria-labelledby="studio-title">
+    <section class="section section-alt" aria-labelledby="studio-title">
       <div class="container">
         <h2 id="studio-title" class="section-title">Dove si trova lo studio</h2>
         <div class="studio-location">
@@ -231,26 +235,35 @@ updated: 2026-12-09
             <p>Lunedì - Venerdì: 16:30 - 20:00<br>Solo su appuntamento</p>
           </div>
         </div>
-        <div class="cta-center cta-group">
-          <a href="/contatti-e-prenotazioni" class="btn btn-primary">Scrivimi un messaggio</a>
-          <a href="{{ site.doctolib_url | escape }}" class="btn btn-outline" target="_blank" rel="noopener"
-            data-goatcounter-click="doctolib-home" data-goatcounter-title="Doctolib (home)">Prenota online su Doctolib</a>
+        <!-- I tre modi per il primo contatto, alla pari e sempre in questo ordine -->
+        <div class="contact-channels">
+          <a href="{{ site.doctolib_url | escape }}" class="btn btn-primary btn-icon" target="_blank" rel="noopener"
+            data-goatcounter-click="doctolib-home" data-goatcounter-title="Doctolib (home)">
+            {% include icon.html name="calendar-check" %}
+            <span>Prenota online su Doctolib</span>
+          </a>
+          <a href="/contatti-e-prenotazioni" class="btn btn-primary btn-icon">
+            {% include icon.html name="envelope" %}
+            <span>Scrivimi un messaggio</span>
+          </a>
+          <a href="tel:+393534325291" class="btn btn-primary btn-icon"
+            data-goatcounter-click="telefono-home" data-goatcounter-title="Telefono (home)">
+            {% include icon.html name="phone" %}
+            <span>+39 353 432 5291</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Invito a lasciare una recensione -->
-    <section class="section reveal" aria-labelledby="recensioni-title">
+    <!-- Invito a lasciare una recensione: nota discreta, per chi ha già concluso un percorso -->
+    <section class="review-note" aria-labelledby="recensioni-title">
       <div class="container">
-        <div class="review-invite">
-          <span class="review-invite-icon">{% include icon.html name="star" %}</span>
-          <h2 id="recensioni-title">Hai già fatto un percorso con me?</h2>
-          <p>Il tuo racconto può aiutare altre famiglie a orientarsi. Se ti va, lascia una recensione su Google:
-            bastano due minuti.</p>
-          <a href="{{ site.google_review_url }}" class="btn btn-primary" target="_blank" rel="noopener"
-            data-goatcounter-click="recensione-google" data-goatcounter-title="Lascia recensione Google">Lascia una
-            recensione</a>
-        </div>
+        <h2 id="recensioni-title">Hai già fatto un percorso con me?</h2>
+        <p>Il tuo racconto può aiutare altre famiglie a orientarsi. Se ti va, lascia una recensione su Google:
+          bastano due minuti.</p>
+        <a href="{{ site.google_review_url }}" class="link-more" target="_blank" rel="noopener"
+          data-goatcounter-click="recensione-google" data-goatcounter-title="Lascia recensione Google">Lascia una
+          recensione {% include icon.html name="chevron-right" %}</a>
       </div>
     </section>
   </main>

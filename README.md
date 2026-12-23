@@ -56,6 +56,7 @@ updated: 2026-10-22          # data di ultima modifica, finisce nella sitemap
 │   ├── icons.svg                  # icone (Font Awesome Free, CC BY 4.0)
 │   └── originali/                 # foto ad alta risoluzione, NON pubblicate
 ├── docs/                          # proposte da approvare (non pubblicate)
+├── PRODUCT.md                     # per chi è il sito e che cosa deve ottenere (non pubblicato)
 ├── ROADMAP.md                     # attività in sospeso (non pubblicato)
 └── email_template.html            # copia del template EmailJS (non pubblicato)
 ```
@@ -90,11 +91,21 @@ Quando `form_endpoint` contiene l'indirizzo della funzione in `workers/contact-f
 Worker che invia con Resend), il modulo usa quella e EmailJS non viene più caricato.
 Istruzioni complete in `workers/contact-form/README.md`.
 
+### Menu, barra in basso e pulsanti "Da dove inizio?"
+- Fino a 1199 px di larghezza il menu è "a hamburger" e compare la barra fissa in basso. La soglia
+  è scritta in tre punti che devono restare uguali: le due regole `@media (max-width: 1199px)` in
+  `styles.css` (menu e barra) e `mobileNav` in `script.js`.
+- Il questionario si apre da qualunque pulsante con l'attributo `data-open-quiz="nome"`. Nell'HTML
+  il pulsante ha anche `hidden`: lo mostra `script.js` quando il questionario è pronto, così senza
+  JavaScript non resta un pulsante che non fa nulla. Il nome finisce nelle statistiche
+  (`quiz-aperto-nome`).
+
 ### Statistiche (GoatCounter, senza cookie)
 1. Crea un account gratuito su [goatcounter.com](https://www.goatcounter.com) (es. codice `veronicatresoldi`).
 2. Inserisci il codice in `_config.yml` → `goatcounter_code: "veronicatresoldi"`.
 
-Vengono contati anche i click sui pulsanti Doctolib, sul quiz e l'invio del modulo.
+Vengono contati anche i click sui pulsanti Doctolib, sul telefono in fondo alla home, sul quiz e
+l'invio del modulo.
 Non è stato usato Google Analytics: richiederebbe un banner cookie e il consenso preventivo.
 
 ## Sviluppo locale

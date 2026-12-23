@@ -15,7 +15,7 @@
 /* Skip to main content link for accessibility */
 .skip-link {
     position: absolute;
-    top: -40px;
+    top: -60px;
     left: 0;
     background: var(--primary-color);
     color: var(--text-white);
@@ -50,11 +50,13 @@
     --hero-text-pink: #f2dede;
     --hero-subtitle-pink: #e8b5b5;
     /* Light pink dal logo */
-    --accent-color: #c56565;
-    /* Darkened for WCAG contrast (4.5:1) */
+    --hero-text-soft: #cfe0d8;
+    /* Verde molto chiaro: testo secondario su fondo verde scuro */
+    --accent-color: #b85252;
+    /* Corallo: il testo bianco sopra ha contrasto 4,81:1 (WCAG AA chiede 4,5:1) */
     --accent-light: #f5e1e1;
-    --accent-hover: #b35a5a;
-    --accent-shadow: rgba(197, 101, 101, 0.3);
+    --accent-hover: #a34646;
+    --accent-shadow: rgba(184, 82, 82, 0.3);
     --input-bg: #fcfcfc;
     --input-border: #eeeeee;
     --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -135,6 +137,16 @@ img {
     display: block;
 }
 
+/* Paragrafi: evita che l'ultima riga resti con una parola sola */
+p {
+    text-wrap: pretty;
+}
+
+/* L'attributo "hidden" vince sempre, anche sugli elementi che hanno un display impostato */
+[hidden] {
+    display: none !important;
+}
+
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -156,7 +168,8 @@ h6 {
 
 /* Navigation */
 .navbar {
-    background-color: rgba(26, 61, 46, 0.95);
+    /* Verde pieno: in cima alla home il menu e il primo schermo sono un solo campo di colore */
+    background-color: var(--primary-color);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     position: sticky;
@@ -187,10 +200,12 @@ h6 {
 
 .nav-brand a {
     font-family: 'Arvo', serif;
-    font-size: 1.5rem;
+    /* Si restringe sui telefoni stretti, senza mai andare a capo */
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
     font-weight: 700;
     color: var(--text-white);
     text-decoration: none;
+    white-space: nowrap;
     transition: var(--transition);
 }
 
@@ -202,13 +217,37 @@ h6 {
 .nav-cta {
     padding: 8px 20px !important;
     font-size: 10pt !important;
-    margin-left: 15px;
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+/* Pulsante "Da dove inizio?" nel menu: apre il quiz */
+.nav-quiz {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+    padding: 7px 16px;
+    background: transparent;
+    color: var(--text-white);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-quiz:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--text-white);
 }
 
 /* Scrolled Navbar State */
 .navbar.scrolled {
     background-color: rgba(26, 61, 46, 0.98) !important;
-    padding: 5px 0 !important;
     backdrop-filter: blur(10px);
 }
 
@@ -233,10 +272,11 @@ h6 {
     font-weight: 700;
     font-size: 12pt;
     transition: var(--transition);
-    padding: 0 12px;
+    padding: 0 10px;
     height: 100%;
     display: flex;
     align-items: center;
+    white-space: nowrap;
     border-bottom: 3px solid transparent;
 }
 
@@ -260,9 +300,6 @@ h6 {
     transition: var(--transition);
 }
 
-.dropdown:hover .dropdown-arrow {
-    transform: rotate(180deg);
-}
 
 .dropdown-menu {
     position: absolute;
@@ -279,10 +316,32 @@ h6 {
     box-shadow: var(--shadow);
 }
 
-.dropdown:hover .dropdown-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+/* Menu esteso (da 1200px): il sottomenu si apre con il mouse e con il focus da tastiera.
+   La classe "dismissed" lo chiude quando si preme Esc (vedi script.js). */
+@media (min-width: 1200px) {
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .dropdown:hover .dropdown-arrow,
+    .dropdown:focus-within .dropdown-arrow {
+        transform: rotate(180deg);
+    }
+
+    .dropdown.dismissed .dropdown-menu {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: none;
+    }
+
+    .dropdown.dismissed .dropdown-arrow {
+        transform: none;
+    }
 }
 
 .dropdown-menu li {
@@ -304,6 +363,13 @@ h6 {
     background-color: rgba(255, 255, 255, 0.12);
 }
 
+/* Le voci del menu non animano "visibility": quando un menu si chiude
+   smettono subito di ricevere il focus da tastiera */
+.nav-menu a,
+.nav-menu button {
+    transition-property: background-color, border-color, color, box-shadow, transform;
+}
+
 /* Mobile Navigation Toggle */
 .nav-toggle {
     display: none;
@@ -323,54 +389,124 @@ h6 {
     transition: var(--transition);
 }
 
-/* Hero Section */
-.hero {
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    position: relative;
-    min-height: 340px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 56px 24px;
-}
-
-.hero::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(31, 31, 31, 0.5);
-    z-index: 1;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 900px;
-}
-
-.hero-title {
-    font-family: 'Arvo', serif;
-    font-size: 38pt;
-    font-weight: 700;
+/* Home: primo schermo.
+   Fondo verde pieno (lo stesso del menu), la frase di Veronica in grande,
+   sotto la sua firma (nome e qualifica: è l'H1 della pagina), i pulsanti e a destra il ritratto. */
+.hero-home {
+    background-color: var(--primary-color);
     color: var(--text-white);
-    margin-bottom: 24px;
-    line-height: 1.2;
-    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+    padding: 72px 0 80px;
 }
 
-.hero-subtitle {
+.hero-home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 64px;
+    align-items: center;
+}
+
+.hero-statement {
+    font-family: 'Arvo', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 1.05rem + 2.6vw, 2.9rem);
+    line-height: 1.2;
+    color: var(--text-white);
+    text-wrap: balance;
+}
+
+.hero-signature {
+    margin-top: 32px;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--hero-text-pink);
+}
+
+/* Trattino della firma, tra la frase e il nome */
+.hero-signature::before {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 2px;
+    margin-bottom: 20px;
+    background-color: var(--hero-subtitle-pink);
+}
+
+.hero-signature-role {
+    display: block;
+    margin-top: 6px;
+    max-width: 34em;
     font-family: 'Lato', sans-serif;
-    font-size: 20pt;
+    font-size: 1.05rem;
     font-weight: 400;
-    color: var(--accent-light);
-    line-height: 1.4;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+    line-height: 1.5;
+    color: var(--hero-text-soft);
+    text-wrap: balance;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 36px;
+}
+
+.hero-actions .btn {
+    padding: 14px 28px;
+}
+
+/* Su fondo verde scuro il pulsante corallo non ha l'alone colorato */
+.navbar .btn-primary,
+.navbar .btn-primary:hover,
+.hero-home .btn-primary,
+.hero-home .btn-primary:hover {
+    box-shadow: none;
+}
+
+.hero-home-portrait img {
+    width: 100%;
+    max-width: 440px;
+    margin-left: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 0;
+    border-radius: 30px;
+}
+
+@media (max-width: 1199px) {
+    .hero-home {
+        padding: 56px 0 64px;
+    }
+
+    .hero-home-grid {
+        gap: 40px;
+    }
+}
+
+/* Telefono: prima il testo, poi il ritratto (taglio quadrato, viso in alto) */
+@media (max-width: 699px) {
+    .hero-home {
+        padding: 36px 0 48px;
+    }
+
+    .hero-home-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .hero-signature {
+        margin-top: 24px;
+    }
+
+    .hero-actions {
+        margin-top: 28px;
+    }
+
+    .hero-home-portrait img {
+        max-width: 420px;
+        margin: 0;
+        aspect-ratio: 1 / 1;
+        object-position: 50% 12%;
+    }
 }
 
 /* Page Hero (smaller, for inner pages) */
@@ -471,28 +607,12 @@ h6 {
     letter-spacing: 0;
 }
 
-/* Mission Highlight */
-.mission-highlight {
-    text-align: center;
-}
-
-.mission-highlight h2 {
-    background-color: var(--bg-color);
-    padding: 60px 40px;
-    border-radius: 40px;
-    box-shadow: var(--shadow-lg);
-    color: var(--primary-color);
-    font-size: 24pt;
-    max-width: 1000px;
-    margin: 0 auto;
-    border: none;
-}
-
-@media (max-width: 768px) {
-    .mission-highlight h2 {
-        font-size: 18pt;
-        padding: 40px 20px;
-    }
+/* Pulsante con icona a sinistra del testo */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 }
 
 /* Sections */
@@ -520,6 +640,8 @@ h6 {
     padding: 13px 0;
     border-top: 5px solid var(--bg-alt);
     border-bottom: 5px solid var(--bg-alt);
+    overflow-wrap: break-word;
+    text-wrap: balance;
 }
 
 .section-title a {
@@ -531,41 +653,59 @@ h6 {
     text-decoration: underline;
 }
 
-/* Content Grid */
-.content-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: center;
-}
-
-.content-grid.reverse {
-    direction: rtl;
-}
-
-.content-grid.reverse>* {
-    direction: ltr;
-}
-
-.content-text {
-    font-family: 'Lato', sans-serif;
-    font-size: 12pt;
-    line-height: 1.5;
+/* Home: anteprima "Chi sono". Colonna stretta (righe sotto gli 80 caratteri), testo allineato a sinistra */
+.about-preview {
+    max-width: 35rem;
+    margin: 0 auto;
+    font-size: 1.0625rem;
+    line-height: 1.65;
     color: var(--text-light);
 }
 
-.content-text p {
-    margin-bottom: 12pt;
-    text-align: justify;
+.about-preview p {
+    margin-bottom: 20px;
 }
 
-.content-text strong {
+.about-preview strong {
     color: var(--text-color);
+}
+
+.about-preview a {
+    color: var(--primary-color);
+}
+
+.about-preview .about-preview-more {
+    margin: 4px 0 0;
+}
+
+/* Link "Scopri di più" con freccia: per le azioni secondarie, al posto del pulsante pieno */
+.link-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-family: 'Lato', sans-serif;
     font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.link-more .icon-svg {
+    font-size: 0.7em;
+    transition: transform 0.2s ease;
+}
+
+.link-more:hover {
+    color: var(--accent-hover);
+}
+
+.link-more:hover .icon-svg {
+    transform: translateX(3px);
 }
 
 /* Images */
-.content-image img,
 .service-image img {
     width: 100%;
     height: auto;
@@ -597,6 +737,7 @@ h6 {
     display: flex;
     flex-direction: column;
     height: 100%;
+    min-width: 0;
     background: var(--bg-color);
     padding: 20px;
     border-radius: 30px;
@@ -621,19 +762,10 @@ img {
     transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.5s ease;
 }
 
-.content-image img:hover,
 .service-card-image img:hover,
 .profile-img:hover {
     transform: scale(1.03) translateY(-5px);
     box-shadow: var(--shadow-lg);
-}
-
-.content-image img {
-    width: 100%;
-    height: 600px;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 30px;
 }
 
 .service-card-content p {
@@ -675,6 +807,7 @@ img {
     min-height: 2.5em;
     display: flex;
     align-items: center;
+    justify-content: center;
 }
 
 .service-card h3 a {
@@ -1088,7 +1221,7 @@ img {
 
 .footer-links a:hover {
     color: var(--accent-color);
-    padding-left: 5px;
+    text-decoration: underline;
 }
 
 .footer-contact-item {
@@ -1119,6 +1252,16 @@ img {
 
 .footer-contact-item a:hover {
     color: var(--accent-color);
+}
+
+/* Schermi a tocco: i link di contatto e quelli legali hanno un'area di tocco più alta */
+@media (pointer: coarse) {
+
+    .footer-contact-item a,
+    .footer-legal a {
+        display: inline-block;
+        padding: 12px 0;
+    }
 }
 
 .footer-bottom {
@@ -1243,9 +1386,20 @@ img {
     .service-card-image {
         margin-bottom: 0;
     }
+
+    /* Foto a sinistra, testo a destra: titolo e testo allineati a sinistra come il link */
+    .service-card h3 {
+        justify-content: flex-start;
+    }
+
+    .service-card p {
+        text-align: left;
+    }
 }
 
-@media (max-width: 768px) {
+/* Menu a hamburger: fino a 1199px (sopra, tutte le voci stanno su una riga).
+   Stessa soglia in script.js (mobileNav) e per la barra fissa in basso. */
+@media (max-width: 1199px) {
     .nav-toggle {
         display: flex;
         touch-action: manipulation;
@@ -1261,10 +1415,14 @@ img {
         flex-direction: column;
         background-color: var(--primary-color);
         width: 100%;
-        transition: transform 0.3s ease, opacity 0.3s ease;
+        /* Da chiuso è anche "visibility: hidden": il tasto Tab non entra nei link fuori schermo */
+        visibility: hidden;
+        transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
         padding: 16px 0;
         gap: 0;
         height: auto;
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
         transform: translateX(-100%);
         opacity: 0;
         will-change: transform, opacity;
@@ -1276,12 +1434,33 @@ img {
         left: 0;
         transform: translateX(0);
         opacity: 1;
+        visibility: visible;
+        transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s;
     }
 
     .nav-menu>li {
         width: 100%;
         height: auto;
         touch-action: manipulation;
+    }
+
+    /* Il sottomenu "Servizi" si apre sotto la voce, non di fianco */
+    .nav-menu>li.dropdown {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Qui il quiz si apre dalla barra in basso */
+    .nav-quiz-item {
+        display: none !important;
+    }
+
+    .nav-menu>li:last-child {
+        padding: 12px 24px 8px;
+    }
+
+    .nav-cta {
+        margin-left: 0;
     }
 
     .nav-link {
@@ -1309,7 +1488,8 @@ img {
     .dropdown-menu {
         position: static;
         opacity: 1;
-        visibility: visible;
+        /* Da chiuso i link del sottomenu non ricevono il focus */
+        visibility: hidden;
         transform: none;
         box-shadow: none;
         max-height: 0;
@@ -1320,31 +1500,25 @@ img {
     .dropdown.active .dropdown-menu {
         max-height: 300px;
         padding: 8px 0;
+        visibility: inherit;
     }
 
-    .hero-title {
-        font-size: 27pt;
+    .dropdown-menu a {
+        padding-left: 44px;
     }
 
-    .hero-subtitle {
-        font-size: 17pt;
+    .dropdown.active .dropdown-arrow {
+        transform: rotate(180deg);
     }
+}
 
+@media (max-width: 768px) {
     .page-hero-title {
         font-size: 27pt;
     }
 
     .section-title {
         font-size: 24pt;
-    }
-
-    .content-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-
-    .content-grid.reverse {
-        direction: ltr;
     }
 
     .service-page-content {
@@ -1365,34 +1539,54 @@ img {
         max-width: 100%;
     }
 
+    /* Una colonna: foto sopra, tutto centrato */
     .service-card {
         grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .service-card h3 {
+        justify-content: center;
+    }
+
+    .service-card p {
+        text-align: center;
     }
 
     .section {
         padding: 28px 0;
     }
-
-    .hero {
-        min-height: 250px;
-    }
 }
 
 @media (max-width: 480px) {
-    .hero-title {
-        font-size: 22pt;
-    }
-
-    .hero-subtitle {
-        font-size: 15pt;
-    }
-
     .section-title {
         font-size: 20pt;
+        /* Parole lunghe ("neuropsicomotricista") vanno a capo con il trattino invece di uscire dallo schermo */
+        overflow-wrap: anywhere;
+        hyphens: auto;
     }
 
     .service-card h3 {
         font-size: 17pt;
+    }
+
+    .service-card-content {
+        padding: 16px;
+    }
+}
+
+/* Telefoni molto stretti: logo più piccolo, il nome resta su una riga */
+@media (max-width: 400px) {
+    .nav-brand {
+        gap: 8px;
+    }
+
+    .hero-actions .btn {
+        padding: 14px 20px;
+    }
+
+    .nav-brand img {
+        height: 32px;
     }
 }
 
@@ -1421,7 +1615,7 @@ address {
 /* Skip to content link (accessibility) */
 .skip-link {
     position: absolute;
-    top: -40px;
+    top: -60px;
     left: 0;
     background: var(--primary-color);
     color: var(--text-white);
@@ -1645,8 +1839,8 @@ button:focus {
 /* Attiva solo se JavaScript funziona (classe "js" su <html>): senza JS i contenuti restano visibili */
 .js .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s ease-out;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
 .js .reveal.active {
@@ -1873,53 +2067,7 @@ button:focus {
     }
 }
 
-/* Quiz FAB & Modal */
-.quiz-fab {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 70px;
-    height: 70px;
-    background-color: var(--accent-color);
-    border-radius: 50%;
-    color: var(--text-white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    cursor: pointer;
-    box-shadow: 0 10px 25px var(--accent-shadow);
-    z-index: 900;
-    transition: var(--transition);
-    border: none;
-}
-
-.quiz-fab:hover {
-    transform: scale(1.1) rotate(5deg);
-    background-color: var(--primary-color);
-}
-
-.quiz-fab-label {
-    position: absolute;
-    right: 85px;
-    background: var(--primary-color);
-    color: var(--text-white);
-    padding: 10px 20px;
-    border-radius: 30px;
-    font-size: 0.9rem;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateX(20px);
-    transition: var(--transition);
-    pointer-events: none;
-    font-family: 'Lato', sans-serif;
-}
-
-.quiz-fab:hover .quiz-fab-label {
-    opacity: 1;
-    transform: translateX(0);
-}
-
+/* Quiz "Da dove inizio?": si apre dai pulsanti con l'attributo data-open-quiz */
 /* Modal Quiz */
 .quiz-modal {
     position: fixed;
@@ -2044,7 +2192,8 @@ button:focus {
     height: 4px;
     background-color: var(--bg-alt);
     border-radius: 2px;
-    margin-bottom: 30px;
+    /* Il margine a destra lascia libero l'angolo del pulsante di chiusura */
+    margin: 0 52px 32px 0;
 }
 
 .quiz-progress-bar {
@@ -2054,21 +2203,22 @@ button:focus {
     transition: width 0.4s ease;
 }
 
+/* Telefono: un solo margine interno (prima erano due, e il testo restava in una colonna stretta) */
 @media (max-width: 768px) {
+    .quiz-modal {
+        padding: 12px;
+    }
+
     .quiz-modal-content {
-        padding: 30px 20px;
-        border-radius: 30px;
+        border-radius: 24px;
     }
 
-    .quiz-fab {
-        bottom: 76px;
-        right: 20px;
-        width: 60px;
-        height: 60px;
+    #quiz-inner-container {
+        padding: 28px 20px 20px;
     }
 
-    .quiz-fab-label {
-        display: none;
+    .quiz-question {
+        font-size: 1.35rem;
     }
 }
 
@@ -2081,15 +2231,24 @@ button:focus {
         display: none !important;
     }
 
-    .hero,
     .page-hero {
         min-height: auto;
         background: none !important;
         color: var(--text-color);
     }
 
-    .hero-title,
     .page-hero-title {
+        color: var(--text-color);
+    }
+
+    .hero-home {
+        background: none !important;
+        padding: 0 0 16px;
+    }
+
+    .hero-statement,
+    .hero-signature,
+    .hero-signature-role {
         color: var(--text-color);
     }
 
@@ -2183,6 +2342,17 @@ button:focus {
     outline-offset: 5px;
 }
 
+/* Su fondo verde scuro il contorno del focus è bianco: il corallo lì non si distingue abbastanza */
+.navbar :focus-visible,
+.hero-home :focus-visible {
+    outline-color: var(--text-white);
+}
+
+/* Titoli che ricevono il focus da script.js (passi del quiz): niente contorno */
+[tabindex="-1"]:focus {
+    outline: none;
+}
+
 /* Legal Content Consistency */
 .legal-page .legal-content h2 {
     margin-top: 40px;
@@ -2240,8 +2410,13 @@ button.quiz-option:focus {
     cursor: pointer;
     color: var(--text-light);
     line-height: 1;
-    padding: 12px;
-    /* Enlarged tap target */
+    /* Area di tocco 48x48 nell'angolo, fuori dalla barra di avanzamento */
+    top: 14px;
+    right: 14px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2262,11 +2437,24 @@ button.quiz-option:focus {
     color: var(--accent-color);
 }
 
+/* "Indietro" e "Prosegui" restano visibili in fondo alla finestra anche quando l'elenco è lungo */
 .quiz-navigation {
     display: flex;
     justify-content: flex-end;
-    margin-top: 20px;
+    align-items: center;
+    margin-top: 16px;
+    padding: 12px 0;
     gap: 10px;
+    position: sticky;
+    bottom: 0;
+    background-color: var(--bg-color);
+}
+
+/* Nel risultato c'è solo "Indietro": a sinistra, in fondo al testo */
+.quiz-navigation-start {
+    justify-content: flex-start;
+    position: static;
+    padding-bottom: 0;
 }
 
 .quiz-prev-btn {
@@ -2274,7 +2462,9 @@ button.quiz-option:focus {
     border: none;
     color: var(--text-light);
     font-family: 'Lato', sans-serif;
-    font-size: 0.9rem;
+    font-size: 1rem;
+    min-height: 44px;
+    padding: 10px 16px;
     cursor: pointer;
     text-decoration: underline;
 }
@@ -2283,9 +2473,11 @@ button.quiz-option:focus {
     background-color: var(--primary-color);
     color: var(--text-white);
     border: none;
-    padding: 10px 25px;
+    min-height: 44px;
+    padding: 10px 28px;
     border-radius: 50px;
     font-family: 'Lato', sans-serif;
+    font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
     transition: var(--transition);
@@ -2314,12 +2506,6 @@ button.quiz-option:focus {
     fill: currentColor;
     vertical-align: -0.125em;
     flex-shrink: 0;
-}
-
-/* Sottotitolo dentro l'H1 della home */
-.hero-title .hero-subtitle {
-    display: block;
-    margin-top: 16px;
 }
 
 /* Pulsante secondario */
@@ -2374,31 +2560,51 @@ button.quiz-option:focus {
 }
 
 .studio-location-item a {
+    display: inline-block;
+    padding: 12px 8px;
     color: var(--accent-color);
     font-weight: 700;
 }
 
-/* Home: invito a lasciare una recensione */
-.review-invite {
-    max-width: 700px;
-    margin: 0 auto;
+/* Home: i tre modi per il primo contatto (Doctolib, messaggio, telefono), alla pari */
+.contact-channels {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.contact-channels .btn {
+    padding: 14px 28px;
+}
+
+@media (max-width: 767px) {
+    .contact-channels {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Home: invito a lasciare una recensione. Nota discreta in fondo, per chi ha già concluso un percorso */
+.review-note {
+    padding: 40px 0 44px;
     text-align: center;
-    background: var(--accent-light);
-    border-radius: 40px;
-    padding: 50px 30px;
 }
 
-.review-invite-icon {
-    font-size: 2.5rem;
-    color: var(--accent-color);
+.review-note h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
 }
 
-.review-invite h2 {
-    margin: 10px 0 15px;
-}
-
-.review-invite p {
-    margin-bottom: 25px;
+.review-note p {
+    max-width: 34rem;
+    margin: 0 auto 2px;
+    font-size: 0.95rem;
+    color: var(--text-light);
 }
 
 /* Chi sono / footer: iscrizione all'albo */
@@ -2473,7 +2679,7 @@ button.quiz-option:focus {
     display: none;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1199px) {
     .mobile-bar {
         position: fixed;
         left: 0;
@@ -2503,10 +2709,6 @@ button.quiz-option:focus {
         -webkit-tap-highlight-color: transparent;
     }
 
-    .mobile-bar-btn[hidden] {
-        display: none;
-    }
-
     .mobile-bar-quiz {
         background-color: #ffffff;
         color: var(--primary-color);
@@ -2524,8 +2726,8 @@ button.quiz-option:focus {
         outline-offset: -3px;
     }
 
-    /* La barra sostituisce il pulsante tondo del quiz */
-    .quiz-fab {
+    /* Nel primo schermo della home il quiz si apre già dalla barra */
+    .hero-quiz {
         display: none;
     }
 
@@ -2605,17 +2807,6 @@ button.quiz-option:focus {
 @media (prefers-reduced-motion: reduce) {
     .not-found-ball {
         animation: none;
-    }
-}
-
-/* Immagine della home: versione leggera su mobile */
-.hero-home {
-    background-image: url('/images/trenino-header-960.webp');
-}
-
-@media (min-width: 769px) {
-    .hero-home {
-        background-image: url('/images/trenino-header.webp');
     }
 }
 
@@ -2809,6 +3000,17 @@ button.quiz-option:focus {
 
     html {
         scroll-behavior: auto;
+    }
+
+    .quiz-step.active {
+        animation: none;
+    }
+
+    .quiz-modal,
+    .quiz-modal-content,
+    .nav-menu,
+    .dropdown-menu {
+        transition: none;
     }
 }
 

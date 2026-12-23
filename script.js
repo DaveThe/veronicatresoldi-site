@@ -2,6 +2,9 @@
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.querySelector('.nav-menu');
 const navLinks = document.querySelectorAll('.nav-link');
+// Sotto questa larghezza il menu diventa "a hamburger" e compare la barra in basso.
+// Stesso valore delle regole "max-width: 1199px" in styles.css.
+const mobileNav = window.matchMedia('(max-width: 1199px)');
 
 if (navToggle && navMenu) {
     let touchStartX = 0;
@@ -40,7 +43,7 @@ if (navToggle && navMenu) {
     // Close mobile menu when clicking on a link (but not if it's a dropdown toggle)
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
-            if (window.innerWidth <= 768) {
+            if (mobileNav.matches) {
                 // If it's a dropdown parent, don't close the whole menu
                 if (link.parentElement.classList.contains('dropdown')) {
                     return;
@@ -53,7 +56,7 @@ if (navToggle && navMenu) {
 
     // Close mobile menu when clicking outside or pressing Escape
     document.addEventListener('click', (e) => {
-        if (window.innerWidth <= 768 && navMenu.classList.contains('active')) {
+        if (mobileNav.matches && navMenu.classList.contains('active')) {
             if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) {
                 navMenu.classList.remove('active');
                 navToggle.setAttribute('aria-expanded', 'false');
@@ -76,11 +79,38 @@ const dropdowns = document.querySelectorAll('.dropdown');
 dropdowns.forEach(dropdown => {
     const dropdownLink = dropdown.querySelector('.nav-link');
     dropdownLink.addEventListener('click', (e) => {
-        if (window.innerWidth <= 768) {
+        if (mobileNav.matches) {
             e.preventDefault();
             const isActive = dropdown.classList.contains('active');
             dropdown.classList.toggle('active');
             dropdownLink.setAttribute('aria-expanded', !isActive);
+        }
+    });
+
+    // Computer: il sottomenu si apre con il mouse o con il focus da tastiera (regole CSS).
+    // Qui aria-expanded segue lo stato, ed Esc lo chiude senza spostare il focus.
+    const setExpanded = (open) => {
+        if (!mobileNav.matches) dropdownLink.setAttribute('aria-expanded', open);
+    };
+    dropdown.addEventListener('mouseenter', () => setExpanded(true));
+    dropdown.addEventListener('mouseleave', () => {
+        dropdown.classList.remove('dismissed');
+        setExpanded(dropdown.contains(document.activeElement));
+    });
+    dropdown.addEventListener('focusin', () => {
+        if (!dropdown.classList.contains('dismissed')) setExpanded(true);
+    });
+    dropdown.addEventListener('focusout', (e) => {
+        if (!dropdown.contains(e.relatedTarget)) {
+            dropdown.classList.remove('dismissed');
+            setExpanded(false);
+        }
+    });
+    dropdown.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mobileNav.matches) {
+            dropdown.classList.add('dismissed');
+            setExpanded(false);
+            dropdownLink.focus();
         }
     });
 });
@@ -107,21 +137,31 @@ faqQuestions.forEach(question => {
     });
 });
 
-// Scroll Reveal Animation
+// Animazione di ingresso allo scorrimento (elementi .reveal)
+// La classe "js" su <html> li nasconde finché non stanno per entrare nello schermo.
+// Se la classe è già stata tolta (script arrivato tardi, vedi _includes/head.html) i contenuti
+// sono visibili e non si fa nulla.
 const revealElements = document.querySelectorAll('.reveal');
 
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-        }
+if (document.documentElement.classList.contains('js') && 'IntersectionObserver' in window) {
+    window.revealReady = true;
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        // Parte poco prima che l'elemento entri nello schermo: niente fasce vuote durante lo scorrimento
+        threshold: 0,
+        rootMargin: '0px 0px 15% 0px'
     });
-}, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-});
 
-revealElements.forEach(el => revealObserver.observe(el));
+    revealElements.forEach(el => revealObserver.observe(el));
+} else {
+    document.documentElement.classList.remove('js');
+}
 
 // Navbar background on scroll
 const navbar = document.querySelector('.navbar');
@@ -208,16 +248,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // 1. Inject FAB and Modal HTML if not on Contact page
+    // 1. Inserisce la finestra del quiz (non nella pagina Contatti)
     if (!window.location.pathname.includes('contatti')) {
         const quizHTML = `
-            <button class="quiz-fab" id="open-quiz" aria-label="Apre il quiz per scoprire il percorso adatto">
-                <span class="icon" aria-hidden="true">
-                    <svg class="icon-svg" aria-hidden="true" focusable="false"><use href="/images/icons.svg#compass"></use></svg>
-                </span>
-                <span class="quiz-fab-label">Scopri il percorso più adatto</span>
-            </button>
-
             <div class="quiz-modal" id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
                 <div class="quiz-modal-content">
                     <button class="quiz-close" id="close-quiz" aria-label="Chiudi assistente"><span aria-hidden="true">&times;</span></button>
@@ -230,8 +263,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         <h2 id="quiz-title" class="visually-hidden">Bussola Evolutiva - Assistente alla scelta del percorso</h2>
 
                         <!-- Step 1: Age Selection -->
-                        <div class="quiz-step active" data-step="1" aria-live="polite">
-                            <h3 class="quiz-question">Quanti anni ha il tuo bambino?</h3>
+                        <div class="quiz-step active" data-step="1">
+                            <h3 class="quiz-question" tabindex="-1">Quanti anni ha il tuo bambino?</h3>
                             <div class="quiz-options">
                                 <button class="quiz-option" data-age="0-2">
                                     <span class="icon" aria-hidden="true"><svg class="icon-svg" aria-hidden="true" focusable="false"><use href="/images/icons.svg#baby"></use></svg></span>
@@ -249,20 +282,20 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
 
                         <!-- Step 2: Dynamic Checklist (Multi-select) -->
-                        <div class="quiz-step" data-step="2" aria-live="polite">
-                            <h3 class="quiz-question">Seleziona ciò che noti (puoi sceglierne più di uno):</h3>
+                        <div class="quiz-step" data-step="2">
+                            <h3 class="quiz-question" tabindex="-1">Seleziona ciò che noti (puoi sceglierne più di uno):</h3>
                             <div class="quiz-options" id="quiz-checklist-container">
                                 <!-- Dynamic Content -->
                             </div>
                             <div class="quiz-navigation">
-                                <button class="quiz-prev-btn" data-target="1">Indietro</button>
-                                <button class="quiz-next-btn" id="step-2-next" disabled>Prosegui</button>
+                                <button type="button" class="quiz-prev-btn" data-target="1">Indietro</button>
+                                <button type="button" class="quiz-next-btn" id="step-2-next" disabled>Prosegui</button>
                             </div>
                         </div>
 
                         <!-- Step 3: Expectations -->
-                        <div class="quiz-step" data-step="3" aria-live="polite">
-                            <h3 class="quiz-question">In questo momento, di cosa senti di aver più bisogno?</h3>
+                        <div class="quiz-step" data-step="3">
+                            <h3 class="quiz-question" tabindex="-1">In questo momento, di cosa senti di aver più bisogno?</h3>
                             <div class="quiz-options">
                                 ${quizContent.expectations.map((exp, index) => `
                                     <button class="quiz-option" data-expectation-type="${exp.type}" data-expectation-label="${exp.label}">
@@ -272,12 +305,12 @@ document.addEventListener('DOMContentLoaded', () => {
                                 `).join('')}
                             </div>
                             <div class="quiz-navigation" style="justify-content: flex-start;">
-                                <button class="quiz-prev-btn" data-target="2">Indietro</button>
+                                <button type="button" class="quiz-prev-btn" data-target="2">Indietro</button>
                             </div>
                         </div>
 
                         <!-- Result -->
-                        <div class="quiz-step" id="quiz-result" aria-live="assertive">
+                        <div class="quiz-step" id="quiz-result">
                             <div class="quiz-result" style="text-align: center;">
                                 <div id="result-content"></div>
                                 <div class="cta-center quiz-result-ctas">
@@ -289,6 +322,9 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 20px; font-style: italic;">
                                     "I risultati di questo quiz sono indicativi e basati sulla tua osservazione. Non sostituiscono una valutazione clinica. Durante il nostro primo contatto verificheremo insieme il percorso più idoneo."
                                 </p>
+                                <div class="quiz-navigation quiz-navigation-start">
+                                    <button type="button" class="quiz-prev-btn" data-target="3">Indietro</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -296,22 +332,23 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
         document.body.insertAdjacentHTML('beforeend', quizHTML);
-        initQuiz();
+        const openQuiz = initQuiz();
 
-        // Barra in basso (telefono/tablet): il pulsante "Da dove inizio?" apre lo stesso quiz
-        const barQuizBtn = document.getElementById('mobile-bar-quiz');
-        if (barQuizBtn) {
-            barQuizBtn.hidden = false;
-            barQuizBtn.addEventListener('click', () => {
-                trackEvent('quiz-aperto-barra', 'Quiz aperto dalla barra in basso');
-                document.getElementById('open-quiz').click();
+        // Tutti i pulsanti "Da dove inizio?" aprono lo stesso quiz: menu, primo schermo della home,
+        // dopo i segnali, barra in basso. Nell'HTML sono "hidden": compaiono solo qui, quando il quiz esiste.
+        document.querySelectorAll('[data-open-quiz]').forEach(btn => {
+            btn.hidden = false;
+            btn.addEventListener('click', () => {
+                const source = btn.getAttribute('data-open-quiz') || 'pagina';
+                trackEvent('quiz-aperto-' + source, 'Quiz aperto (' + source + ')');
+                openQuiz(btn);
             });
-        }
+        });
     }
 
     function initQuiz() {
         const quizModal = document.getElementById('quiz-modal');
-        const openQuizBtn = document.getElementById('open-quiz');
+        const innerContainer = document.getElementById('quiz-inner-container');
         const closeQuizBtn = document.getElementById('close-quiz');
         const steps = document.querySelectorAll('.quiz-step');
         const progressBar = document.getElementById('quiz-progress-bar');
@@ -327,34 +364,56 @@ document.addEventListener('DOMContentLoaded', () => {
             expectationLabel: ''
         };
 
-        // Event Listeners for Opening/Closing
-        openQuizBtn.addEventListener('click', () => {
+        // Pulsante da cui il quiz è stato aperto: alla chiusura il focus torna lì
+        let opener = null;
+
+        // Tutto ciò che sta dietro la finestra (menu, pagina, footer, barra in basso)
+        const background = () => Array.from(document.body.children)
+            .filter(el => el !== quizModal && el.tagName !== 'SCRIPT');
+
+        // Porta il focus sul titolo del passo: chi usa tastiera o lettore di schermo riparte da lì
+        function focusHeading(step) {
+            const heading = step.querySelector('.quiz-question, #result-content h3');
+            if (heading) heading.focus();
+        }
+
+        function openQuiz(trigger) {
+            opener = trigger || null;
             quizModal.classList.add('active');
             document.body.style.overflow = 'hidden';
+            // Finché il quiz è aperto il resto della pagina non riceve focus né clic
+            background().forEach(el => { el.inert = true; });
             resetQuiz();
-            setTimeout(() => closeQuizBtn.focus(), 100);
-        });
+            focusHeading(steps[0]);
+        }
 
         const closeModal = () => {
+            if (!quizModal.classList.contains('active')) return;
             quizModal.classList.remove('active');
             document.body.style.overflow = '';
-            // Il focus torna al pulsante visibile (tondo su computer, barra su telefono)
-            const barBtn = document.getElementById('mobile-bar-quiz');
-            const opener = openQuizBtn.getClientRects().length ? openQuizBtn : barBtn;
-            if (opener) opener.focus();
+            background().forEach(el => { el.inert = false; });
+            if (opener && opener.getClientRects().length) opener.focus();
         };
 
         closeQuizBtn.addEventListener('click', closeModal);
         quizModal.addEventListener('click', (e) => {
             if (e.target === quizModal) closeModal();
         });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && quizModal.classList.contains('active')) {
+                e.preventDefault();
+                closeModal();
+            }
+        });
 
         // Step navigation logic
         function goStep(stepIndex) {
             steps.forEach((step, index) => step.classList.toggle('active', index === stepIndex));
             currentStep = stepIndex;
-            // Progress: 0->0%, 1->33%, 2->66%, 3->100%
-            progressBar.style.width = `${(currentStep / 3) * 100}%`;
+            // Avanzamento: domanda 1 -> 33%, domanda 2 -> 66%, domanda 3 -> 100%
+            progressBar.style.width = `${((currentStep + 1) / 3) * 100}%`;
+            innerContainer.scrollTop = 0;
+            focusHeading(steps[stepIndex]);
         }
 
         // Back Buttons
@@ -444,9 +503,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const resultContent = document.getElementById('result-content');
 
             resultContent.innerHTML = `
-                <h3 style="margin-bottom:15px; color:var(--primary-color); font-size: 1.8rem;">${resultData.title}</h3>
+                <h3 tabindex="-1" style="margin-bottom:15px; color:var(--primary-color); font-size: 1.8rem;">${resultData.title}</h3>
                 <p style="color:var(--text-light); line-height:1.6; font-size: 1.1rem;">${resultData.text}</p>
             `;
+            innerContainer.scrollTop = 0;
+            focusHeading(resultStep);
 
             document.getElementById('result-doctolib').onclick = () => trackEvent('quiz-doctolib', 'Quiz: Doctolib (' + resultData.title + ')');
 
@@ -474,12 +535,15 @@ document.addEventListener('DOMContentLoaded', () => {
         function resetQuiz() {
             currentStep = 0;
             selections = { age: '', symptoms: [], expectationType: '', expectationLabel: '' };
-            // Reset Progress Bar
-            progressBar.style.width = '0%';
+            // Reset Progress Bar (si riparte dalla prima domanda di tre)
+            progressBar.style.width = `${(1 / 3) * 100}%`;
             // Reset Active Step
             steps.forEach(s => s.classList.remove('active'));
             document.querySelector('[data-step="1"]').classList.add('active');
+            innerContainer.scrollTop = 0;
         }
+
+        return openQuiz;
     }
 
     // 2. Contact Form Pre-filling logic

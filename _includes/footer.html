@@ -52,7 +52,7 @@
 
   <!-- Barra fissa in basso (solo telefono e tablet): quiz + prenotazione -->
   <div class="mobile-bar" id="mobile-bar">
-    <button type="button" class="mobile-bar-btn mobile-bar-quiz" id="mobile-bar-quiz" hidden>
+    <button type="button" class="mobile-bar-btn mobile-bar-quiz" id="mobile-bar-quiz" data-open-quiz="barra" hidden>
       {% include icon.html name="compass" %}
       <span>Da dove inizio?</span>
     </button>
@@ -63,7 +63,8 @@
     </a>
   </div>
 
-  <script src="/script.js" defer></script>
+  <!-- Se script.js non si carica, i contenuti con animazione di ingresso tornano subito visibili -->
+  <script src="/script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 {%- if site.goatcounter_code != "" %}
   <!-- Statistiche GoatCounter: senza cookie, nessun dato personale -->
   <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

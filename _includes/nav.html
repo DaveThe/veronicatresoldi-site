@@ -30,6 +30,13 @@
         </li>
         <li><a href="/contatti-e-prenotazioni" class="nav-link{% if page.nav == 'contatti' %} active" aria-current="page{% endif %}">Contatti e prenotazioni</a></li>
         <li><a href="/faq" class="nav-link{% if page.nav == 'faq' %} active" aria-current="page{% endif %}">FAQ</a></li>
+        <li class="nav-quiz-item">
+          <!-- Apre il quiz "Da dove inizio?". Compare solo quando script.js lo ha preparato; su telefono lo sostituisce la barra in basso -->
+          <button type="button" class="nav-quiz" data-open-quiz="menu" hidden>
+            {% include icon.html name="compass" %}
+            <span>Da dove inizio?</span>
+          </button>
+        </li>
         <li><a href="{{ site.doctolib_url | escape }}" class="btn btn-primary nav-cta" target="_blank" rel="noopener"
             data-goatcounter-click="doctolib-nav" data-goatcounter-title="Doctolib (menu)">Prenota online</a></li>
       </ul>

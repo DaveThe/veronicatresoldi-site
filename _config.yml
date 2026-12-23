@@ -24,6 +24,8 @@ exclude:
   - PROPOSTA-MIGLIORAMENTO.md
   - WCAG-ANALYSIS.md
   - ROADMAP.md
+  - PRODUCT.md
+  - DESIGN.md
   - docs/
   - workers/
   - email_template.html

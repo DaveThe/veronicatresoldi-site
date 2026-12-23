@@ -1,8 +1,11 @@
 # Proposta: posizione dei pulsanti di prenotazione
 
 > Stato: **scelta e realizzata l'opzione A** (dicembre 2026). La barra in basso compare fino a
-> 1024 px di larghezza, cioè dove il menu diventa "a hamburger"; sulla pagina Contatti mostra solo
+> 1199 px di larghezza, cioè dove il menu diventa "a hamburger"; sulla pagina Contatti mostra solo
 > "Prenota".
+> Aggiornamento (dicembre 2026, revisione della home): su computer il quiz non è più un pulsante
+> tondo fisso. Si apre dal pulsante "Da dove inizio?" nel menu, accanto a "Prenota online", e nella
+> home anche dal primo schermo e dopo i segnali.
 > Già fatto: in fondo al quiz il pulsante principale ora è **"Prenota su Doctolib"**, con
 > "Preferisco scriverti prima" come alternativa (porta al modulo precompilato).
 
