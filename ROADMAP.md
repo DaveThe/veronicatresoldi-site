@@ -60,6 +60,9 @@ e l'altra.
 
 ## Fatto
 
+- 2026-12: intestazione stabile (le voci del menu non cambiano posto tra una pagina e l'altra, testi
+  di link e pulsanti sulla stessa riga, testo centrato in tutti i pulsanti); quiz "Da dove inizio?"
+  anche sulla pagina Contatti, dove le risposte finiscono direttamente nel modulo.
 - 2026-12-23: scheda Google Business (account di Veronica): tolta la categoria "Neuropsicologo",
   rifiutata da Google; area servita da "Italia" a Muggiò, Monza, Nova Milanese, Cinisello Balsamo,
   Lissone e Desio; inseriti i tre servizi con prezzi (valutazione 60 €, trattamento 50 €, supporto

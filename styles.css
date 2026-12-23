@@ -214,30 +214,36 @@ h6 {
 }
 
 /* Navbar CTA Class */
+/* I due pulsanti del menu ("Da dove inizio?" e "Prenota online") hanno la stessa altezza
+   e lo stesso corpo del testo: così scatole e scritte restano allineate tra loro. */
 .nav-cta {
-    padding: 8px 20px !important;
-    font-size: 10pt !important;
+    padding: 0 20px !important;
+    font-size: 0.875rem !important;
     margin-left: 10px;
     white-space: nowrap;
 }
 
-/* Pulsante "Da dove inizio?" nel menu: apre il quiz */
+/* Pulsante "Da dove inizio?" nel menu: apre il quiz.
+   Icona e testo stanno su una riga normale (non flex): la linea di base del pulsante è quella del testo. */
 .nav-quiz {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-left: 10px;
-    padding: 7px 16px;
+    display: inline-block;
+    height: 40px;
+    padding: 0 16px;
+    line-height: 38px;
     background: transparent;
     color: var(--text-white);
     border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 50px;
     font-family: 'Lato', sans-serif;
-    font-size: 10.5pt;
+    font-size: 0.875rem;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-quiz .icon-svg {
+    margin-right: 4px;
 }
 
 .nav-quiz:hover {
@@ -277,6 +283,8 @@ h6 {
     display: flex;
     align-items: center;
     white-space: nowrap;
+    /* Il bordo sotto è la riga della pagina attiva; quello sopra lo bilancia e tiene il testo al centro */
+    border-top: 3px solid transparent;
     border-bottom: 3px solid transparent;
 }
 
@@ -286,6 +294,35 @@ h6 {
 
 .nav-link.active {
     border-bottom-color: var(--text-white);
+}
+
+/* Menu esteso (da 1200px).
+   I link stanno a sinistra, subito dopo il nome; i due pulsanti a destra.
+   Così nessuna voce cambia posto quando "Da dove inizio?" compare (lo mostra script.js)
+   o quando manca (pagina Contatti). */
+@media (min-width: 1200px) {
+    .nav-menu {
+        flex: 1;
+        margin-left: 28px;
+        /* I testi dei link e dei due pulsanti poggiano sulla stessa riga */
+        align-items: baseline;
+    }
+
+    .nav-menu>li.nav-quiz-item {
+        height: auto;
+        margin-left: auto;
+        padding-left: 10px;
+    }
+
+    .nav-menu>li:last-child {
+        height: auto;
+    }
+
+    /* Stessa altezza e stessa interlinea di "Da dove inizio?": le due scatole coincidono al pixel */
+    .navbar .nav-cta {
+        min-height: 40px;
+        line-height: 38px;
+    }
 }
 
 /* Dropdown Menu */
@@ -550,7 +587,12 @@ h6 {
 /* Buttons */
 .btn {
     font-family: 'Lato', sans-serif;
-    display: inline-block;
+    /* inline-flex: il testo resta centrato in verticale anche quando il pulsante
+       è più alto del suo contenuto (altezza minima di 44px) */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     padding: 12px 24px;
     min-height: 44px;
     /* WCAG minimum touch target size */
@@ -609,9 +651,6 @@ h6 {
 
 /* Pulsante con icona a sinistra del testo */
 .btn-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     gap: 10px;
 }
 
@@ -1436,6 +1475,9 @@ img {
         opacity: 1;
         visibility: visible;
         transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s;
+        /* Bordo e ombra: sul primo schermo della home (stesso verde) si vede dove finisce il menu */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 18px 28px rgba(0, 0, 0, 0.35);
     }
 
     .nav-menu>li {
@@ -1476,6 +1518,7 @@ img {
         padding: 16px 24px;
         width: 100%;
         height: auto;
+        border-top: none;
         border-bottom: none;
         border-left: 4px solid transparent;
     }
@@ -1641,6 +1684,11 @@ button:focus {
     grid-template-columns: 1fr 1.2fr;
     gap: 60px;
     align-items: start;
+}
+
+/* Quando si arriva al modulo dalla fine del quiz, il menu fisso non lo copre */
+.contact-form-card {
+    scroll-margin-top: 88px;
 }
 
 .contact-form-card {

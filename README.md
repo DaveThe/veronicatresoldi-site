@@ -99,6 +99,9 @@ Istruzioni complete in `workers/contact-form/README.md`.
   il pulsante ha anche `hidden`: lo mostra `script.js` quando il questionario è pronto, così senza
   JavaScript non resta un pulsante che non fa nulla. Il nome finisce nelle statistiche
   (`quiz-aperto-nome`).
+- Alla fine del questionario, "Preferisco scriverti prima" porta le risposte nel modulo contatti
+  (`fillContactForm` in `script.js`). Sulla pagina Contatti lo fa sul posto, senza ricaricare; dalle
+  altre pagine le risposte passano da `localStorage` e vengono cancellate appena scritte nel modulo.
 
 ### Statistiche (GoatCounter, senza cookie)
 1. Crea un account gratuito su [goatcounter.com](https://www.goatcounter.com) (es. codice `veronicatresoldi`).

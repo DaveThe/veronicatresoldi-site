@@ -248,8 +248,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // 1. Inserisce la finestra del quiz (non nella pagina Contatti)
-    if (!window.location.pathname.includes('contatti')) {
+    // 1. Inserisce la finestra del quiz, su tutte le pagine (anche Contatti:
+    //    lì le risposte finiscono direttamente nel modulo, vedi "result-cta")
+    {
         const quizHTML = `
             <div class="quiz-modal" id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
                 <div class="quiz-modal-content">
@@ -523,6 +524,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 ].join('\n');
 
                 trackEvent('quiz-contatto', 'Quiz: modulo contatti (' + resultData.title + ')');
+
+                // Pagina Contatti: il modulo è già qui. Lo si compila subito, senza ricaricare la pagina.
+                const formCard = document.querySelector('.contact-form-card');
+                const contactForm = document.getElementById('contact-form');
+                if (formCard && contactForm) {
+                    fillContactForm(summary, resultData.title);
+                    closeModal();
+                    formCard.scrollIntoView({ block: 'start' });
+                    // Computer: il cursore va nel primo campo. Telefono: il focus va sul modulo,
+                    // così la tastiera non si apre da sola e non copre i campi.
+                    const touch = window.matchMedia('(pointer: coarse)').matches;
+                    const firstField = contactForm.querySelector('input:not([type="hidden"]), select, textarea');
+                    if (touch || !firstField) {
+                        contactForm.setAttribute('tabindex', '-1');
+                        contactForm.focus({ preventScroll: true });
+                    } else {
+                        firstField.focus({ preventScroll: true });
+                    }
+                    return;
+                }
+
+                // Altre pagine: le risposte viaggiano fino alla pagina Contatti
                 try {
                     localStorage.setItem('quizResult', summary);
                     localStorage.setItem('recommendedService', resultData.title);
@@ -554,31 +577,37 @@ document.addEventListener('DOMContentLoaded', () => {
         recommendedService = localStorage.getItem('recommendedService');
     } catch (e) { /* storage non disponibile */ }
 
-    if (quizResult && (window.location.pathname.includes('contatti') || document.querySelector('.contact-form-card'))) {
+    // Scrive nel modulo contatti le risposte del quiz e seleziona il servizio consigliato.
+    // Il testo già scritto dal genitore resta; se il quiz viene rifatto, il riepilogo
+    // precedente viene sostituito e non raddoppiato.
+    let lastQuizBlock = '';
+
+    function fillContactForm(summary, service) {
         const messageField = document.getElementById('message');
         const serviceField = document.getElementById('service');
 
         if (messageField) {
-            // Check if already filled to prevent overwriting user input on reload (optional, but good UX)
-            // Here we just overwrite as per request logic implies immediate transfer
-            messageField.value = `Ho completato il test Bussola Evolutiva.\n\n${quizResult}\n\nVorrei maggiori dettagli su questo percorso.\n\n---\nI risultati di questo quiz sono indicativi e basati sulla tua osservazione. Non sostituiscono una valutazione clinica. Durante il nostro primo contatto verificheremo insieme il percorso più idoneo.`;
+            const block = `Ho completato il test Bussola Evolutiva.\n\n${summary}\n\nVorrei maggiori dettagli su questo percorso.\n\n---\nI risultati di questo quiz sono indicativi e basati sulla tua osservazione. Non sostituiscono una valutazione clinica. Durante il nostro primo contatto verificheremo insieme il percorso più idoneo.`;
+            let written = messageField.value;
+            if (lastQuizBlock) written = written.replace(lastQuizBlock, '');
+            written = written.trim();
+            messageField.value = written ? written + '\n\n' + block : block;
+            lastQuizBlock = block;
         }
 
-        if (serviceField && recommendedService) {
-            // Try to match the dropdown value exactly or loosely
-            // If options are strict, we might need to map 'Valutazione Neuropsicomotoria' -> 'valutazione'
-            // Assuming the form options have values like 'valutazione', 'trattamento', 'parent-coaching'
-            // We can fuzzy match or set it if the text matches.
-            // For now, let's look at the service output.
-            // The values in 'resultData.title' are "Valutazione Neuropsicomotoria", "Trattamento Neuropsicomotorio", "Supporto Genitoriale".
-            // Let's assume standard values. If not, text remains in message.
-
-            // Simplistic mapping attempt for standard select values
-            const val = recommendedService.toLowerCase();
+        if (serviceField && service) {
+            // I titoli del risultato ("Valutazione Neuropsicomotoria", "Trattamento Neuropsicomotorio",
+            // "Supporto Genitoriale") corrispondono ai valori del menu a tendina del modulo.
+            const val = service.toLowerCase();
             if (val.includes('valutazione')) serviceField.value = 'valutazione';
             else if (val.includes('trattamento')) serviceField.value = 'trattamento';
             else if (val.includes('supporto')) serviceField.value = 'supporto';
         }
+    }
+
+    // All'arrivo sulla pagina Contatti dopo il quiz fatto in un'altra pagina
+    if (quizResult && (window.location.pathname.includes('contatti') || document.querySelector('.contact-form-card'))) {
+        fillContactForm(quizResult, recommendedService);
 
         // Clean up
         try {
