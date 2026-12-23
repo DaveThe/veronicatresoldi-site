@@ -32,9 +32,10 @@ e l'altra.
 
 - [ ] **Risposte di Veronica per Google e Doctolib** (messaggio pronto dal 2026-12-23, da inviare):
   - [x] ferie: dal 2026-12-23 al 2027-01-06 compreso. **Urgente**: su Doctolib il 30 e il 31 dicembre
-    sono ancora prenotabili, Veronica deve bloccarli. Da inserire anche negli orari speciali di Google;
-  - [x] orari: mercoledì e giovedì, 16:30-21:00 (ultima seduta alle 20:15, da agenda Doctolib). Da
-    correggere sulla scheda Google e negli "Orari di apertura" del profilo Doctolib (ora lun-ven 9-19);
+    sono ancora prenotabili, Veronica deve bloccarli. Negli orari speciali di Google inserite il 2026-12-23;
+  - [x] orari: mercoledì e giovedì, 16:30-21:00 (ultima seduta alle 20:15, da agenda Doctolib).
+    Corretti su sito e scheda Google il 2026-12-23. Da correggere negli "Orari di apertura" del profilo
+    Doctolib (ora lun-ven 9-19);
   - supporto genitoriale (60 €) da aggiungere tra le prestazioni prenotabili su Doctolib;
   - metodi di pagamento accettati;
   - conferma di parcheggio e ingresso accessibili in sedia a rotelle (già dichiarati su Google).
@@ -91,7 +92,7 @@ e l'altra.
 
 ## Da fare fuori dal sito (a cura del proprietario)
 
-- Scheda Google Business: orari delle feste, foto degli interni, LinkedIn tra i profili social,
+- Scheda Google Business: foto degli interni, LinkedIn tra i profili social,
   attributi (pagamenti, parcheggio, bambini), post periodici, recensioni (al 2026-12-23: nessuna).
 - Iscrizione agli elenchi: neuropsicomotricista.it, MioDottore, Pagine Gialle, elenco TNPEE dell'Ordine.
   Nome, indirizzo e telefono identici ovunque.
