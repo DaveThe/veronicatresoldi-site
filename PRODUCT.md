@@ -67,7 +67,7 @@ Restano informazioni utili, non il motivo per scegliere Veronica.
 - **Chi non sa da dove iniziare**: quiz "Bussola Evolutiva" in tre passi (età del bambino, che cosa
   noti, di che cosa hai bisogno). Alla fine propone "Prenota su Doctolib" e, in alternativa,
   "Preferisco scriverti prima".
-- **Studio**: Via Mazzini 5, Muggiò (MB). Dal lunedì al venerdì, 16:30-20:00, solo su appuntamento.
+- **Studio**: Via Mazzini 5, Muggiò (MB). Mercoledì e giovedì, 16:30-21:00, solo su appuntamento.
   Il supporto genitoriale si può fare anche online.
 - **Chi lavora sul sito**: chi gestisce il repository fa le modifiche; Veronica legge e approva i
   testi.

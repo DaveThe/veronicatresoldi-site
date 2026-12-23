@@ -48,3 +48,6 @@ coverage/
 _site/
 .jekyll-cache/
 .jekyll-metadata
+
+# Configurazione locale di Gemini
+.gemini/

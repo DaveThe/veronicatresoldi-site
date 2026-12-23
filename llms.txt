@@ -11,7 +11,7 @@ Informazioni essenziali, aggiornate a {{ site.time | date: "%m/%Y" }}:
 - Professione: Terapista della Neuro e Psicomotricità dell'Età Evolutiva (professione sanitaria), iscritta all'Albo TNPEE dell'Ordine TSRM-PSTRP di Milano, Como, Lecco, Lodi, Monza Brianza e Sondrio, n. 578
 - Formazione: Laurea in Terapia della Neuro e Psicomotricità (Università di Milano-Bicocca), Laurea Magistrale in Scienze Riabilitative (Università Vita-Salute San Raffaele), Master in Autismo e Disturbi dello Sviluppo (Università di Modena e Reggio Emilia), Master in Parent & Teen Coaching (YWC Academy)
 - Studio: Via Mazzini 5, 20835 Muggiò (MB), raggiungibile da Monza, Nova Milanese, Cinisello Balsamo, Lissone e Desio
-- Orari: dal lunedì al venerdì, 16:30-20:00, solo su appuntamento
+- Orari: mercoledì e giovedì, 16:30-21:00, solo su appuntamento
 - Contatti: telefono +39 353 432 5291, email veronicatresoldi.tnpee@gmail.com
 - Prenotazione online: https://www.doctolib.it/neuropsicomotricista/muggio/veronica-tresoldi
 - LinkedIn: https://www.linkedin.com/in/veronica-tresoldi-b08a031a3/
